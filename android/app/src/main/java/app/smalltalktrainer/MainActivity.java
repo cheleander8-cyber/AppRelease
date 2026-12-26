@@ -26,6 +26,10 @@ import android.widget.FrameLayout;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 
@@ -33,7 +37,11 @@ public class MainActivity extends Activity {
 
     private static final String START_URL = "file:///android_asset/index.html";
 
+    private static final int REQ_SAVE = 1, REQ_OPEN = 2;
+    private static final int MAX_BACKUP = 5 * 1024 * 1024;
+
     private WebView web;
+    private String backup;
     private FrameLayout root;
     private TextToSpeech tts;
     private volatile boolean ttsReady = false;
@@ -81,6 +89,7 @@ public class MainActivity extends Activity {
         });
 
         web.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+        web.addJavascriptInterface(new FileBridge(), "AndroidFiles");
         initTts();
 
         web.loadUrl(START_URL);
@@ -178,6 +187,60 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isSpeaking() { return ttsReady && tts.isSpeaking(); }
+    }
+
+    /** Fortschritt als Datei sichern/laden: window.AndroidFiles. Der Speicherort kommt vom Android-Dateidialog. */
+    private class FileBridge {
+        @JavascriptInterface
+        public void save(String name, String text) {
+            main.post(() -> {
+                backup = text;
+                pick(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                        .putExtra(Intent.EXTRA_TITLE, name), REQ_SAVE);
+            });
+        }
+
+        @JavascriptInterface
+        public void open() {
+            // Manche Dateimanager kennen für .json keinen Typ, deshalb alle Dateien anbieten
+            main.post(() -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), REQ_OPEN));
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void pick(Intent i, int code) {
+        try { startActivityForResult(i.addCategory(Intent.CATEGORY_OPENABLE), code); }
+        catch (Exception e) { call("__bakSaved", "false"); }
+    }
+
+    private void call(String fn, String arg) {
+        if (web != null) web.evaluateJavascript("window." + fn + "&&window." + fn + "(" + arg + ")", null);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+        if (uri == null) { backup = null; return; }
+        if (code == REQ_SAVE) {
+            boolean ok = false;
+            try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                if (out != null && backup != null) { out.write(backup.getBytes(StandardCharsets.UTF_8)); ok = true; }
+            } catch (Exception e) { ok = false; }
+            backup = null;
+            call("__bakSaved", String.valueOf(ok));
+        } else if (code == REQ_OPEN) {
+            String text = "";
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                byte[] b = new byte[8192];
+                int n;
+                while (in != null && (n = in.read(b)) > 0 && buf.size() < MAX_BACKUP) buf.write(b, 0, n);
+                text = new String(buf.toByteArray(), StandardCharsets.UTF_8);
+            } catch (Exception ignored) { }
+            call("bakImport", JSONObject.quote(text));
+        }
     }
 
     @SuppressWarnings("deprecation")

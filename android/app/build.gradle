@@ -2,7 +2,7 @@ plugins {
     id "com.android.application"
 }
 
-// Die App selbst ist ../smalltalk-trainer.html (dieselbe Datei wie das claude.ai-Artifact).
+// Die App selbst ist ../smalltalk-trainer.html.
 // Beim Bauen wird sie als index.html in die APK kopiert: Schrift lokal statt Google Fonts,
 // dazu android-bridge.js (Sprachausgabe + Zurück-Taste).
 abstract class PrepareWeb extends DefaultTask {

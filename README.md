@@ -1,6 +1,6 @@
 # Smalltalk-Trainer – Android-App
 
-Die ganze App steckt in **`smalltalk-trainer.html`**, derselben Datei wie das claude.ai-Artifact.
+Die ganze App steckt in **`smalltalk-trainer.html`**. Das claude.ai-Artifact ist ein älterer Stand davon.
 `android/` ist eine schlanke WebView-Hülle darum, ohne AndroidX und ohne Abhängigkeiten.
 
 ## APK holen
@@ -15,8 +15,9 @@ Jeder Push baut über GitHub Actions automatisch eine APK und hängt sie an ein 
   beendet die App erst auf der Übersicht.
 - **Offline:** Die Schrift Nunito (OFL) ist eingebettet, die App braucht kein Internet.
 - **Speicher:** `localStorage` bleibt in den App-Daten erhalten. Er geht nur beim Deinstallieren verloren.
-- **KI-Chat:** Er läuft nur auf claude.ai (`claude.use("sample")`). In der APK zeigt der Reiter
-  „nicht verfügbar“.
+- **Sicherung:** Einstellungen → Fortschritt → *Sichern* / *Laden* schreibt und liest eine JSON-Datei
+  über den Android-Dateidialog.
+- **KI-Chat:** Er läuft nur auf claude.ai (`claude.use("sample")`). In der APK fehlt der Reiter.
 
 ## Signatur (einmalig einrichten)
 Damit sich Updates über die alte Version installieren lassen, muss jede APK mit demselben Schlüssel

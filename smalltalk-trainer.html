@@ -133,6 +133,12 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 .hero{display:flex;justify-content:space-around;padding:14px 8px;margin-bottom:10px}
 .hstat{text-align:center}.hstat b{display:block;font-size:24px;font-weight:800}.hstat span{font-size:12px;color:var(--muted);font-weight:700}
 .goal{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:12px;border:2px solid var(--acc)}
+.dgoal{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;margin-bottom:12px;border:2px solid var(--acc2);color:inherit}
+.dgoal.done{border-color:var(--ok)}.dgoal .gi{font-size:30px}.dgoal .dst{text-align:right;font-weight:800;font-size:18px}.dgoal .dst small{display:block;font-size:12px;color:var(--muted)}
+.dgoal .bar i{background:var(--acc2)}.dgoal.done .bar i{background:var(--ok)}
+.dsteps{display:flex;gap:6px;margin:4px 0 14px}.dstep{flex:1;text-align:center;padding:8px 2px;border-radius:12px;background:var(--card);border:1.5px solid var(--line)}
+.dstep span{display:block;font-size:20px;font-weight:800}.dstep small{font-size:11px;font-weight:700;color:var(--muted)}
+.dstep.ok{border-color:var(--ok);background:var(--okSoft)}.dstep.ok span{color:var(--ok)}.dstep.on{border-color:var(--acc2)}
 .goal .gi{font-size:34px}.goal .gl{font-size:11px;font-weight:800;color:var(--acc);letter-spacing:.5px}
 .due{padding:12px 14px}
 .lockban{padding:12px 14px;margin-bottom:12px;background:var(--acc2Soft);border-color:transparent}
@@ -1223,7 +1229,7 @@ function renderLangs(){
 }
 function render(){
   renderLangs(); updateBadge();
-  document.querySelectorAll("nav.bot button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view||(S.view==="scn"&&b.dataset.v==="home")||(["wlearn","fach"].includes(S.view)&&b.dataset.v==="words")||(S.view==="game"&&b.dataset.v==="games")||(S.view==="gram"&&b.dataset.v==="home")||(S.view==="cards"&&RV&&b.dataset.v===(RV.back==="review"?"review":"words"))));
+  document.querySelectorAll("nav.bot button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view||((S.view==="scn"||S.view==="daily")&&b.dataset.v==="home")||(["wlearn","fach"].includes(S.view)&&b.dataset.v==="words")||(S.view==="game"&&b.dataset.v==="games")||(S.view==="gram"&&b.dataset.v==="home")||(S.view==="cards"&&RV&&b.dataset.v===(RV.back==="review"?"review":"words"))));
   const app=$("#app");
   if(S.view==="home") app.innerHTML=homeHTML();
   else if(S.view==="words") app.innerHTML=wordsHTML();
@@ -1236,6 +1242,7 @@ function render(){
   else if(S.view==="scn") renderScn(app);
   else if(S.view==="review") renderReview(app);
   else if(S.view==="settings") app.innerHTML=settingsHTML();
+  else if(S.view==="daily") renderDaily(app);
 }
 /* --- Wortschatz & Karteikasten --- */
 const wKeys=(lc=S.lang)=>(WORDS[lc]||[]).map((_,i)=>lc+"|w|"+i);
@@ -1323,10 +1330,10 @@ function optsHTML(attr,label){ const s=LS.steps[LS.i];
 function renderLearn(app){
   const n=LS.steps.length, s=LS.steps[LS.i], l=lng();
   let h=`<button class="back" data-go="${LS.back}">‹ Abbrechen</button><div class="qhead"><span>Neue Wörter</span><span>${Math.min(LS.i,n)}/${n}</span></div><div class="bar" style="margin-bottom:14px"><i style="width:${Math.round(LS.i/n*100)}%"></i></div>`;
-  if(!s){
+  if(!s){ if(LS.daily){ dMark(LS.daily); LS.daily=null; }
     h+=`<div class="card done"><div class="big">🎉</div><h3>${LS.keys.length} Wörter geübt!</h3>
     <div class="card wlist" style="text-align:left;margin:12px 0">${LS.keys.map(k=>{const p=byKey(k);return `<div class="wrow"><div class="w" lang="${l.code}">${p.inf?`<div class="inf">(${esc(p.inf)})</div>`:""}${esc(p.t)}</div><div class="g">${esc(p.de)}</div><span class="fchip f${fachOf(k)}">Fach ${fachOf(k)}</span></div>`}).join("")}</div>
-    <div class="rowbtn"><button class="btn ghost" data-go="${LS.back}">Fertig</button><button class="btn" data-act="wNew">Weitere lernen</button></div></div>`;
+    <div class="rowbtn">${LS.back==="daily"?`<button class="btn" data-act="dGo">Weiter ›</button>`:`<button class="btn ghost" data-go="${LS.back}">Fertig</button><button class="btn" data-act="wNew">Weitere lernen</button>`}</div></div>`;
     app.innerHTML=h; return;
   }
   const p=byKey(s.k), say=`<button class="ib" style="margin:8px auto 0" data-say="${p.key}">🔊</button>`;
@@ -1364,10 +1371,10 @@ function startCards(keys,title,back){ RV={queue:keys.filter(k=>byKey(k)),title,b
 const rvFront=k=>(srs[k]?.b??0)>=2?"de":"t";
 function autoSpeakRV(){ const k=RV&&RV.queue[0]; if(k&&settings.auto&&rvFront(k)==="t") setTimeout(()=>speak(byKey(k).t),150); }
 function renderCards(app){
-  const backLbl={words:"Wörter",fach:"Fach "+S.fach,review:"Wiederholen"}[RV.back]||"Zurück";
+  const backLbl={words:"Wörter",fach:"Fach "+S.fach,review:"Wiederholen",daily:"Tagessoll"}[RV.back]||"Zurück";
   let h=`<button class="back" data-go="${RV.back}">‹ ${esc(backLbl)}</button>`;
-  if(!RV.queue.length){
-    h+=`<div class="card done"><div class="big">✅</div><h3>Durchgang geschafft!</h3><p class="muted">Kann ich: ${RV.stats[2]} · Wusste ich: ${RV.stats[1]} · Wusste ich nicht: ${RV.stats[0]} → Fach 0</p><div class="rowbtn"><button class="btn" data-go="${RV.back}">Fertig</button></div></div>`;
+  if(!RV.queue.length){ if(RV.daily){ dMark(RV.daily); RV.daily=null; }
+    h+=`<div class="card done"><div class="big">✅</div><h3>Durchgang geschafft!</h3><p class="muted">Kann ich: ${RV.stats[2]} · Wusste ich: ${RV.stats[1]} · Wusste ich nicht: ${RV.stats[0]} → Fach 0</p><div class="rowbtn">${RV.back==="daily"?`<button class="btn" data-act="dGo">Weiter ›</button>`:`<button class="btn" data-go="${RV.back}">Fertig</button>`}</div></div>`;
     app.innerHTML=h; return;
   }
   const k=RV.queue[0], p=byKey(k), b=fachOf(k), front=rvFront(k), say=`<button class="ib" style="margin:8px auto 0" data-say="${k}">🔊</button>`;
@@ -1444,7 +1451,7 @@ function checkUnlocks(silent){
 function homeHTML(){
   const l=lng(), due=dueKeys().length, hasW=!!WORDS[S.lang];
   const sts=Object.fromEntries(l.order.map(id=>[id,sceneState(id)]));
-  let h="";
+  let h=dailyHomeHTML();
   if(hasW){
     const wc=learnedCount(), un=l.order.filter(id=>!sts[id].locked).length, stars=l.order.reduce((s,id)=>s+sts[id].stars,0), g=nextGoal();
     h+=`<div class="card hero"><div class="hstat"><b>${wc}</b><span>📚 Wörter</span></div><div class="hstat"><b>${un}/${l.order.length}</b><span>🔓 Themen</span></div><div class="hstat"><b>${stars}</b><span>⭐ Sterne</span></div></div>`;
@@ -2014,7 +2021,9 @@ function renderReview(app){
 /* --- Einstellungen --- */
 function settingsHTML(){
   const l=lng(), hasTTS="speechSynthesis" in window, v=hasTTS&&voiceFor(l.code);
-  return `<div class="sec">Aussprache</div>
+  return `<div class="sec">🎯 Tagessoll</div>
+  <div class="card set"><div class="rowbtn" style="margin-top:0">${Object.entries(DSIZE).map(([k,v])=>`<button class="btn${(settings.dsize||"m")===k?"":" ghost"}" data-act="dsize" data-v2="${k}">${v.min} Min</button>`).join("")}</div></div>
+  <div class="sec">Aussprache</div>
   <div class="card set"><label>Sprechtempo <span class="muted">${Math.round(settings.rate*100)} %</span></label><input type="range" min="0.5" max="1.1" step="0.05" value="${settings.rate}" data-set="rate"></div>
   <div class="card set"><label>Automatisch vorlesen <input type="checkbox" data-set="auto" ${settings.auto?"checked":""}></label></div>
   <div class="card set"><label>Hörtraining im Dialog <input type="checkbox" data-set="listen" ${settings.listen?"checked":""}></label></div>
@@ -2027,6 +2036,79 @@ function settingsHTML(){
 function confirmBox(text,onYes){
   $("#modal").innerHTML=`<div class="modal"><div class="card"><p style="margin-top:0;font-weight:700">${esc(text)}</p><div class="rowbtn"><button class="btn ghost" data-m="0">Abbrechen</button><button class="btn bad" data-m="1">Ja</button></div></div></div>`;
   $("#modal").onclick=e=>{ const b=e.target.closest("[data-m]"); if(!b&&!e.target.classList.contains("modal")) return; $("#modal").innerHTML=""; if(b&&b.dataset.m==="1") onYes(); };
+}
+
+/* ============ Tagessoll (pro Sprache) ============
+   Reihenfolge nach Lernforschung: erst fällige Wiederholungen (verteiltes Abrufen),
+   dann wenige neue Wörter, dann selbst Sätze bauen (Sprechen) und Hören. */
+const DSIZE={s:{rev:10,neu:3,say:2,hear:3,min:5},m:{rev:20,neu:5,say:4,hear:4,min:10},l:{rev:30,neu:8,say:6,hear:6,min:20}};
+const DSTEPS=[{id:"rev",ic:"🔁",t:"Wiederholen"},{id:"neu",ic:"🆕",t:"Neue Wörter"},{id:"say",ic:"🗣️",t:"Sätze bauen"},{id:"hear",ic:"👂",t:"Hören"}];
+const dsz=()=>DSIZE[settings.dsize||"m"];
+const dayStr=(t=Date.now())=>{ const d=new Date(t); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+let daily=store.get("daily",{}), streak=store.get("streak",{}), DQ=null;
+function dState(lc=S.lang){ let s=daily[lc]; if(!s||s.d!==dayStr()) s=daily[lc]={d:dayStr()}; return s; }
+function dCount(lc=S.lang){ const s=dState(lc); return DSTEPS.filter(x=>s[x.id]).length; }
+function dStreak(lc=S.lang){ const s=streak[lc]; return s&&(s.last===dayStr()||s.last===dayStr(Date.now()-864e5))?s.n:0; }
+function dMark(id){
+  const lc=S.lang, s=dState(lc); if(s[id]) return; s[id]=1; store.set("daily",daily);
+  if(dCount(lc)===DSTEPS.length){ const st=streak[lc]||{n:0,last:""};
+    if(st.last!==dayStr()){ st.n=st.last===dayStr(Date.now()-864e5)?st.n+1:1; st.last=dayStr(); streak[lc]=st; store.set("streak",streak); }
+    toast("🎯 Tagessoll geschafft! 🔥 "+st.n); }
+}
+function dNext(){
+  const s=dState(), step=DSTEPS.find(x=>!s[x.id]); DQ=null; B=null;
+  if(!step){ S.view="daily"; render(); window.scrollTo(0,0); return; }
+  const n=dsz()[step.id];
+  if(step.id==="rev"){ const ks=dueKeys().slice(0,n); if(!ks.length){ dMark("rev"); return dNext(); } startCards(ks,"🎯 Wiederholen","daily"); RV.daily="rev"; return; }
+  if(step.id==="neu"){
+    if(WORDS[S.lang]){ const ks=pathKeys(n); if(!ks.length){ dMark("neu"); return dNext(); } startLearn(ks,"daily"); LS.daily="neu"; return; }
+    const ks=allPhrases().map(p=>p.key).filter(k=>!srs[k]).slice(0,n); if(!ks.length){ dMark("neu"); return dNext(); }
+    ks.forEach(addDeck); startCards(ks,"🎯 Neue Sätze","daily"); RV.daily="neu"; return; }
+  const ps=dPhrases(n); if(!ps.length){ dMark(step.id); return dNext(); }
+  DQ={step:step.id,ps,i:0,ans:null,opts:null,right:0}; S.view="daily"; dPrep(); render(); window.scrollTo(0,0);
+}
+// Sätze aus offenen Themen: zuerst fällige, dann niedrige Fächer, dann solche mit bekannten Wörtern
+function dPhrases(n){
+  const ls=learnedSet(), now=Date.now(), l=lng();
+  let ids=l.order.filter(id=>!sceneState(id).locked); const g=nextGoal(); if(g) ids.push(g.id); if(!ids.length) ids=[l.order[0]];
+  const open=ids.flatMap(id=>phrases(id));
+  const score=p=>{ const c=srs[p.key], tk=toks(p.t,p.r), kn=tk.length?tk.filter(w=>ls.has(norm(w))).length/tk.length:0;
+    return (c&&c.d<=now?0:10)+(c?c.b:3)+(1-kn)*4+Math.random()*1.5; };
+  return open.map(p=>({p,s:score(p)})).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>x.p);
+}
+function dPrep(){
+  if(!DQ) return; const p=DQ.ps[DQ.i]; if(!p) return;
+  if(DQ.step==="say"){ B=newBuilder(p.t,p.r,p.de); B.redraw=()=>render();
+    B.onOk=()=>{ addDeck(p.key); grade(p.key,B.tries===1?1:0); if(B.tries===1) DQ.right++; DQ.i++; dPrep(); render(); window.scrollTo(0,0); }; }
+  else { DQ.ans=null; const seen=new Set([p.de]);
+    const other=shuffle(allPhrases().filter(x=>!seen.has(x.de))).filter(x=>!seen.has(x.de)&&seen.add(x.de)).slice(0,3);
+    DQ.opts=shuffle([p,...other]); setTimeout(()=>{ if(DQ&&DQ.ps[DQ.i]===p) speak(p.t); },250); }
+}
+function dPickHear(i){ if(!DQ||DQ.ans!==null) return; DQ.ans=i; const p=DQ.ps[DQ.i];
+  if(DQ.opts[i].key===p.key){ DQ.right++; render(); setTimeout(()=>{ if(DQ&&DQ.ps[DQ.i]===p){ DQ.i++; dPrep(); render(); } },900); }
+  else render(); }
+function dailyHomeHTML(){
+  const c=dCount(), n=DSTEPS.length, st=dStreak(), done=c===n;
+  return `<button class="card dgoal${done?" done":""}" data-act="dGo"><div class="gi">${done?"✅":"🎯"}</div><div style="flex:1;min-width:0;text-align:left"><b>Tagessoll</b> <span class="muted">· ${dsz().min} Min</span>
+    <div class="bar" style="margin-top:6px"><i style="width:${Math.round(c/n*100)}%"></i></div></div><div class="dst">${st?`🔥 ${st}`:""}<small>${c}/${n}</small></div></button>`;
+}
+function renderDaily(app){
+  if(DQ&&!DQ.ps[DQ.i]){ dMark(DQ.step); DQ=null; B=null; }
+  const s=dState(), l=lng(), c=dCount();
+  let h=`<button class="back" data-go="home">‹ Übersicht</button><div class="qhead"><span>🎯 Tagessoll · ${esc(l.name)}</span><span>🔥 ${dStreak()}</span></div>
+  <div class="dsteps">${DSTEPS.map(x=>`<div class="dstep${s[x.id]?" ok":DQ&&DQ.step===x.id?" on":""}"><span>${s[x.id]?"✓":x.ic}</span><small>${x.t}</small></div>`).join("")}</div>`;
+  if(DQ){
+    const p=DQ.ps[DQ.i], n=DQ.ps.length;
+    h+=`<div class="qhead"><span>${DQ.step==="say"?"🗣️ Sätze bauen":"👂 Hören"}</span><span>${DQ.i+1}/${n}</span></div>`;
+    if(DQ.step==="say") h+=builderHTML();
+    else { h+=`<div class="card qcard"><button class="ib" style="margin:4px auto;width:64px;height:64px;font-size:28px" data-say="${p.key}">🔊</button><button class="ib" style="margin:6px auto 0" data-slow="${p.key}">🐢</button></div>
+      <div class="opts">${DQ.opts.map((o,i)=>{ let k=""; if(DQ.ans!==null){ if(o.key===p.key) k=" ok"; else if(i===DQ.ans) k=" bad"; } return `<button class="opt${k}" data-dh="${i}" ${DQ.ans!==null?"disabled":""}>${esc(o.de)}</button>`; }).join("")}</div>`;
+      if(DQ.ans!==null&&DQ.opts[DQ.ans].key!==p.key) h+=`<div class="sol">${tgtHTML(p.t,p.r)}</div><div class="rowbtn"><button class="btn" data-act="dHearNext">Weiter ›</button></div>`; }
+    app.innerHTML=h; return;
+  }
+  if(c===DSTEPS.length) h+=`<div class="card done"><div class="big">🎉</div><h3>Geschafft!</h3><p style="font-size:22px;font-weight:800;margin:6px 0">🔥 ${dStreak()}</p><div class="rowbtn"><button class="btn" data-go="home">Fertig</button></div></div>`;
+  else h+=`<div class="rowbtn"><button class="btn" data-act="dGo" style="padding:18px;font-size:19px">▶ ${c?"Weiter":"Los"}</button></div>`;
+  app.innerHTML=h;
 }
 
 /* ============ Events ============ */
@@ -2058,6 +2140,7 @@ document.addEventListener("click",e=>{
   if(d.hk!==undefined){ hangGuess(d.hk); return; }
   if(d.gopt!==undefined){ pickGram(+d.gopt); return; }
   if(d.lo!==undefined){ pickLearn(+d.lo); return; }
+  if(d.dh!==undefined){ dPickHear(+d.dh); return; }
   if(d.lr!==undefined){ rateLearn(+d.lr); return; }
   if(d.fach!==undefined){ if(S.view!=="fach") S.fachBack=S.view; S.fach=+d.fach; S.view="fach"; render(); window.scrollTo(0,0); return; }
   if(d.wset){ settings.wset=d.wset; store.set("settings",settings); render(); return; }
@@ -2103,6 +2186,9 @@ document.addEventListener("click",e=>{
     case "fachLearn": startCards(shuffle(deckKeys().filter(k=>fachOf(k)===S.fach)),"Fach "+S.fach,"fach"); break;
     case "revStart": startCards(dueKeys(),"Fällige Karten","review"); break;
     case "lsNext": nextStep(); break;
+    case "dGo": dNext(); break;
+    case "dHearNext": DQ.i++; dPrep(); render(); break;
+    case "dsize": settings.dsize=t.dataset.v2; store.set("settings",settings); render(); break;
     case "lsFlip": LS.flip=true; render(); speak(byKey(LS.steps[LS.i].k).t); break;
     case "cFlip": RV.flip=true; render(); if(rvFront(RV.queue[0])==="de") speak(byKey(RV.queue[0]).t); break;
     case "quizRestart": startQuiz(); break;

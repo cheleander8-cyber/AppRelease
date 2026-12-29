@@ -204,6 +204,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 .wrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
 .wrow:last-child{border-bottom:none}
 .wrow .w{font-weight:800;font-size:17px;min-width:96px}
+.rs{font-size:12px;font-weight:700;color:var(--acc)}.mc .rs{display:block;color:inherit}
 .wrow .g{flex:1;font-size:14px;color:var(--muted)}
 .inf{font-size:12px;font-weight:600;color:var(--muted);line-height:1.1;margin-bottom:1px}
 .wrow .ib{width:34px;height:34px;font-size:15px}
@@ -252,6 +253,8 @@ const SCN = {
   talk: {ic:"☀️",t:"Wetter & Smalltalk",role:"Einheimische/r, der/die neben dem Lernenden auf einer Parkbank sitzt und plaudern möchte"},
   hobby:{ic:"🎒",t:"Hobbys & Freizeit",role:"neue Bekanntschaft in einer Bar, die über Freizeit und Reisen plaudert"},
   camp: {ic:"🚐",t:"Camping & Unterkunft",role:"Mitarbeiter/in an der Rezeption eines Campingplatzes"},
+  doc:  {ic:"🩺",t:"Arzt & Apotheke",role:"Apotheker/in, der/die freundlich nachfragt, was dem Lernenden fehlt"},
+  fuel: {ic:"⛽",t:"Tankstelle & Werkstatt",role:"Mechaniker/in in einer kleinen Werkstatt, der/die sich das Wohnmobil des Lernenden ansieht"},
   help: {ic:"🆘",t:"Wenn's hakt: Verständigung",role:"Einheimische/r, der/die anfangs etwas zu schnell spricht; reagiere geduldig, wenn der Lernende um Wiederholung bittet"},
   bye:  {ic:"🤝",t:"Verabschieden & Verabreden",role:"neue Bekanntschaft, mit der man sich verabschiedet und vielleicht wieder verabredet"}
 };
@@ -261,7 +264,7 @@ const SCN = {
 const L = {
 es:{name:"Spanisch",native:"Español",code:"es-ES",
  tip:"<b>Tipp:</b> In Spanien duzt man fast immer (<i>tú</i>). <i>Usted</i> nur bei Älteren oder sehr förmlich. Wo „/a“ steht: -o für Männer, -a für Frauen.",
- order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","help","bye"],
+ order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","doc","fuel","help","bye"],
  s:{
  greet:{ph:[
   ["¡Hola! ¿Qué tal?","Hallo! Wie geht's?"],
@@ -437,6 +440,49 @@ es:{name:"Spanisch",native:"Español",code:"es-ES",
    ["p","Veinticinco euros, con electricidad.","Fünfundzwanzig Euro, mit Strom."],
    ["u","Perfecto. ¿Dónde están las duchas?","Perfekt. Wo sind die Duschen?"],
    ["p","Allí, al lado de la recepción.","Dort, neben der Rezeption."]]},
+ doc:{ph:[
+  ["¿Hay una farmacia cerca?", "Gibt es eine Apotheke in der Nähe?"],
+  ["Necesito un médico.", "Ich brauche einen Arzt."],
+  ["No me encuentro bien.", "Mir geht es nicht gut."],
+  ["Me duele la cabeza.", "Ich habe Kopfschmerzen."],
+  ["Me duele aquí.", "Es tut hier weh."],
+  ["Tengo fiebre.", "Ich habe Fieber."],
+  ["Soy alérgico. / Soy alérgica.", "Ich bin Allergiker / Allergikerin."],
+  ["¿Tiene algo para el dolor?", "Haben Sie etwas gegen Schmerzen?"],
+  ["¿Cuántas veces al día?", "Wie oft am Tag?"],
+  ["¿Necesito una receta?", "Brauche ich ein Rezept?"]],
+  dlg:[["p", "Buenos días, ¿en qué puedo ayudarle?", "Guten Tag, wie kann ich Ihnen helfen?"],
+   ["u", "Me duele la cabeza. ¿Tiene algo para el dolor?", "Ich habe Kopfschmerzen. Haben Sie etwas gegen Schmerzen?"],
+   ["p", "Sí. ¿Tiene fiebre?", "Ja. Haben Sie Fieber?"],
+   ["u", "No, no tengo fiebre.", "Nein, ich habe kein Fieber."],
+   ["p", "¿Es alérgico a algo?", "Sind Sie gegen etwas allergisch?"],
+   ["u", "No. ¿Necesito una receta?", "Nein. Brauche ich ein Rezept?"],
+   ["p", "No, no hace falta. Aquí tiene.", "Nein, das ist nicht nötig. Bitte schön."],
+   ["u", "¿Cuántas veces al día?", "Wie oft am Tag?"],
+   ["p", "Tres veces al día, después de comer.", "Dreimal am Tag, nach dem Essen."],
+   ["u", "Muchas gracias.", "Vielen Dank."],
+   ["p", "¡Que se mejore!", "Gute Besserung!"]]},
+ fuel:{ph:[
+  ["¿Dónde hay una gasolinera?", "Wo gibt es eine Tankstelle?"],
+  ["Lleno, por favor.", "Volltanken, bitte."],
+  ["Treinta euros de diésel, por favor.", "Für dreißig Euro Diesel, bitte."],
+  ["¿Puedo pagar aquí?", "Kann ich hier bezahlen?"],
+  ["Mi autocaravana no arranca.", "Mein Wohnmobil springt nicht an."],
+  ["Tengo una rueda pinchada.", "Ich habe einen Platten."],
+  ["¿Hay un taller cerca?", "Gibt es eine Werkstatt in der Nähe?"],
+  ["¿Puede mirarlo, por favor?", "Können Sie sich das bitte ansehen?"],
+  ["¿Cuánto tiempo tarda?", "Wie lange dauert es?"],
+  ["¿Dónde puedo llenar agua?", "Wo kann ich Wasser auffüllen?"]],
+  dlg:[["p", "Hola, buenas tardes. ¿Qué ha pasado?", "Hallo, guten Tag. Was ist passiert?"],
+   ["u", "Mi autocaravana no arranca.", "Mein Wohnmobil springt nicht an."],
+   ["p", "¿Desde cuándo?", "Seit wann?"],
+   ["u", "Desde esta mañana. ¿Puede mirarlo, por favor?", "Seit heute Morgen. Können Sie sich das bitte ansehen?"],
+   ["p", "Claro. Creo que es la batería.", "Klar. Ich glaube, es ist die Batterie."],
+   ["u", "Vale. ¿Cuánto tiempo tarda?", "Okay. Wie lange dauert es?"],
+   ["p", "Una hora, más o menos.", "Ungefähr eine Stunde."],
+   ["u", "¿Y cuánto cuesta?", "Und wie viel kostet es?"],
+   ["p", "Unos noventa euros.", "Etwa neunzig Euro."],
+   ["u", "Perfecto, gracias.", "Perfekt, danke."]]},
  help:{ph:[
   ["No entiendo.","Ich verstehe nicht."],
   ["¿Puede repetir, por favor?","Können Sie das bitte wiederholen?"],
@@ -474,7 +520,7 @@ es:{name:"Spanisch",native:"Español",code:"es-ES",
 
 it:{name:"Italienisch",native:"Italiano",code:"it-IT",
  tip:"",
- order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","help","bye"],
+ order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","doc","fuel","help","bye"],
  s:{
  greet:{ph:[
   ["Ciao! Come stai?","Hallo! Wie geht's?"],["Buongiorno.","Guten Morgen / Guten Tag."],["Buonasera.","Guten Abend."],
@@ -558,6 +604,49 @@ it:{name:"Italienisch",native:"Italiano",code:"it-IT",
    ["u","Per due notti.","Für zwei Nächte."],["p","Va benissimo.","Sehr gut."],["u","Quanto costa a notte?","Wie viel kostet es pro Nacht?"],
    ["p","Venticinque euro, con la corrente.","Fünfundzwanzig Euro, mit Strom."],["u","Perfetto. Dove sono le docce?","Perfekt. Wo sind die Duschen?"],
    ["p","Lì, accanto alla reception.","Dort, neben der Rezeption."]]},
+ doc:{ph:[
+  ["C'è una farmacia qui vicino?", "Gibt es hier in der Nähe eine Apotheke?"],
+  ["Ho bisogno di un medico.", "Ich brauche einen Arzt."],
+  ["Non mi sento bene.", "Mir geht es nicht gut."],
+  ["Ho mal di testa.", "Ich habe Kopfschmerzen."],
+  ["Mi fa male qui.", "Es tut hier weh."],
+  ["Ho la febbre.", "Ich habe Fieber."],
+  ["Sono allergico. / Sono allergica.", "Ich bin Allergiker / Allergikerin."],
+  ["Avete qualcosa per il dolore?", "Haben Sie etwas gegen Schmerzen?"],
+  ["Quante volte al giorno?", "Wie oft am Tag?"],
+  ["Serve una ricetta?", "Braucht man ein Rezept?"]],
+  dlg:[["p", "Buongiorno, come posso aiutarla?", "Guten Tag, wie kann ich Ihnen helfen?"],
+   ["u", "Ho mal di testa. Avete qualcosa per il dolore?", "Ich habe Kopfschmerzen. Haben Sie etwas gegen Schmerzen?"],
+   ["p", "Sì. Ha la febbre?", "Ja. Haben Sie Fieber?"],
+   ["u", "No, non ho la febbre.", "Nein, ich habe kein Fieber."],
+   ["p", "È allergico a qualcosa?", "Sind Sie gegen etwas allergisch?"],
+   ["u", "No. Serve una ricetta?", "Nein. Braucht man ein Rezept?"],
+   ["p", "No, non serve. Ecco a lei.", "Nein, das ist nicht nötig. Bitte schön."],
+   ["u", "Quante volte al giorno?", "Wie oft am Tag?"],
+   ["p", "Tre volte al giorno, dopo i pasti.", "Dreimal am Tag, nach dem Essen."],
+   ["u", "Grazie mille.", "Vielen Dank."],
+   ["p", "Buona guarigione!", "Gute Besserung!"]]},
+ fuel:{ph:[
+  ["Dov'è il distributore più vicino?", "Wo ist die nächste Tankstelle?"],
+  ["Il pieno, per favore.", "Volltanken, bitte."],
+  ["Trenta euro di gasolio, per favore.", "Für dreißig Euro Diesel, bitte."],
+  ["Posso pagare qui?", "Kann ich hier bezahlen?"],
+  ["Il mio camper non parte.", "Mein Wohnmobil springt nicht an."],
+  ["Ho una gomma a terra.", "Ich habe einen Platten."],
+  ["C'è un'officina qui vicino?", "Gibt es hier in der Nähe eine Werkstatt?"],
+  ["Può dare un'occhiata, per favore?", "Können Sie bitte mal nachsehen?"],
+  ["Quanto tempo ci vuole?", "Wie lange dauert es?"],
+  ["Dove posso caricare l'acqua?", "Wo kann ich Wasser auffüllen?"]],
+  dlg:[["p", "Buonasera. Cos'è successo?", "Guten Abend. Was ist passiert?"],
+   ["u", "Il mio camper non parte.", "Mein Wohnmobil springt nicht an."],
+   ["p", "Da quando?", "Seit wann?"],
+   ["u", "Da stamattina. Può dare un'occhiata, per favore?", "Seit heute Morgen. Können Sie bitte mal nachsehen?"],
+   ["p", "Certo. Credo che sia la batteria.", "Klar. Ich glaube, es ist die Batterie."],
+   ["u", "Va bene. Quanto tempo ci vuole?", "Okay. Wie lange dauert es?"],
+   ["p", "Un'ora, più o meno.", "Ungefähr eine Stunde."],
+   ["u", "E quanto costa?", "Und wie viel kostet es?"],
+   ["p", "Circa novanta euro.", "Etwa neunzig Euro."],
+   ["u", "Perfetto, grazie.", "Perfekt, danke."]]},
  help:{ph:[
   ["Non capisco.","Ich verstehe nicht."],["Può ripetere, per favore?","Können Sie das bitte wiederholen?"],["Più lentamente, per favore.","Langsamer, bitte."],
   ["Cosa significa?","Was bedeutet das?"],["Come si dice … in italiano?","Wie sagt man … auf Italienisch?"],["Parla inglese?","Sprechen Sie Englisch?"],
@@ -578,7 +667,7 @@ it:{name:"Italienisch",native:"Italiano",code:"it-IT",
 
 fr:{name:"Französisch",native:"Français",code:"fr-FR",
  tip:"<b>Tipp:</b> Mit Fremden und im Laden siezt man (<i>vous</i>), unter Gleichaltrigen duzt man schnell (<i>tu</i>). Immer mit „Bonjour“ anfangen – auch beim Bäcker. Wo „/“ steht: erste Form für Männer, zweite für Frauen.",
- order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","help","bye"],
+ order:["greet","me","cafe","rest","shop","way","talk","hobby","camp","doc","fuel","help","bye"],
  s:{
  greet:{ph:[
   ["Bonjour !","Guten Tag!"],["Salut ! Ça va ?","Hi! Wie geht's?"],
@@ -708,6 +797,49 @@ fr:{name:"Französisch",native:"Français",code:"fr-FR",
    ["p","Vingt-deux euros, avec l'électricité.","Zweiundzwanzig Euro, mit Strom."],
    ["u","Parfait. Où sont les douches ?","Perfekt. Wo sind die Duschen?"],
    ["p","Là-bas, à côté de l'accueil.","Dort drüben, neben der Rezeption."]]},
+ doc:{ph:[
+  ["Il y a une pharmacie près d'ici ?", "Gibt es hier in der Nähe eine Apotheke?"],
+  ["J'ai besoin d'un médecin.", "Ich brauche einen Arzt."],
+  ["Je ne me sens pas bien.", "Mir geht es nicht gut."],
+  ["J'ai mal à la tête.", "Ich habe Kopfschmerzen."],
+  ["J'ai mal ici.", "Es tut hier weh."],
+  ["J'ai de la fièvre.", "Ich habe Fieber."],
+  ["Je suis allergique.", "Ich bin allergisch."],
+  ["Vous avez quelque chose contre la douleur ?", "Haben Sie etwas gegen Schmerzen?"],
+  ["Combien de fois par jour ?", "Wie oft am Tag?"],
+  ["Il faut une ordonnance ?", "Braucht man ein Rezept?"]],
+  dlg:[["p", "Bonjour, je peux vous aider ?", "Guten Tag, kann ich Ihnen helfen?"],
+   ["u", "J'ai mal à la tête. Vous avez quelque chose contre la douleur ?", "Ich habe Kopfschmerzen. Haben Sie etwas gegen Schmerzen?"],
+   ["p", "Oui. Vous avez de la fièvre ?", "Ja. Haben Sie Fieber?"],
+   ["u", "Non, je n'ai pas de fièvre.", "Nein, ich habe kein Fieber."],
+   ["p", "Vous êtes allergique à quelque chose ?", "Sind Sie gegen etwas allergisch?"],
+   ["u", "Non. Il faut une ordonnance ?", "Nein. Braucht man ein Rezept?"],
+   ["p", "Non, ce n'est pas nécessaire. Voilà.", "Nein, das ist nicht nötig. Bitte schön."],
+   ["u", "Combien de fois par jour ?", "Wie oft am Tag?"],
+   ["p", "Trois fois par jour, après les repas.", "Dreimal am Tag, nach dem Essen."],
+   ["u", "Merci beaucoup.", "Vielen Dank."],
+   ["p", "Bon rétablissement !", "Gute Besserung!"]]},
+ fuel:{ph:[
+  ["Où est la station-service ?", "Wo ist die Tankstelle?"],
+  ["Le plein, s'il vous plaît.", "Volltanken, bitte."],
+  ["Trente euros de gazole, s'il vous plaît.", "Für dreißig Euro Diesel, bitte."],
+  ["Je peux payer ici ?", "Kann ich hier bezahlen?"],
+  ["Mon camping-car ne démarre pas.", "Mein Wohnmobil springt nicht an."],
+  ["J'ai un pneu crevé.", "Ich habe einen Platten."],
+  ["Il y a un garage près d'ici ?", "Gibt es hier in der Nähe eine Werkstatt?"],
+  ["Vous pouvez regarder, s'il vous plaît ?", "Können Sie bitte mal nachsehen?"],
+  ["Ça prend combien de temps ?", "Wie lange dauert es?"],
+  ["Où est-ce que je peux prendre de l'eau ?", "Wo kann ich Wasser holen?"]],
+  dlg:[["p", "Bonjour. Qu'est-ce qui se passe ?", "Guten Tag. Was ist los?"],
+   ["u", "Mon camping-car ne démarre pas.", "Mein Wohnmobil springt nicht an."],
+   ["p", "Depuis quand ?", "Seit wann?"],
+   ["u", "Depuis ce matin. Vous pouvez regarder, s'il vous plaît ?", "Seit heute Morgen. Können Sie bitte mal nachsehen?"],
+   ["p", "Bien sûr. Je crois que c'est la batterie.", "Natürlich. Ich glaube, es ist die Batterie."],
+   ["u", "D'accord. Ça prend combien de temps ?", "Okay. Wie lange dauert es?"],
+   ["p", "Une heure, à peu près.", "Ungefähr eine Stunde."],
+   ["u", "Et ça coûte combien ?", "Und wie viel kostet das?"],
+   ["p", "Environ quatre-vingt-dix euros.", "Etwa neunzig Euro."],
+   ["u", "Parfait, merci.", "Perfekt, danke."]]},
  help:{ph:[
   ["Je ne comprends pas.","Ich verstehe nicht."],["Pouvez-vous répéter, s'il vous plaît ?","Können Sie das bitte wiederholen?"],
   ["Plus lentement, s'il vous plaît.","Langsamer, bitte."],["Qu'est-ce que ça veut dire ?","Was bedeutet das?"],
@@ -1159,6 +1291,12 @@ WGROUPS[13]="Aus den Sätzen";
 WORDS.es.push(["qué tal","wie geht's",13],["buenos días","guten Morgen / guten Tag",13],["buenas tardes","guten Tag (nachmittags)",13],["buenas noches","guten Abend / gute Nacht",13],["encantado / encantada","freut mich",13],["mucho gusto","sehr erfreut",13],["más o menos","geht so",13],["perdone","entschuldigen Sie",13],["hasta luego","bis später",13],["hasta mañana","bis morgen",13],["nos vemos","wir sehen uns",13],["buen viaje","gute Reise",13],["qué pena","wie schade",13],["en serio","im Ernst",13],["eres","du bist (wer/was)",13],["tienes","du hast",13],["tiene","er/sie hat / Sie haben",13],["puede","er/sie kann / Sie können",13],["habla","er/sie spricht / Sie sprechen",13],["vives","du wohnst",13],["cuesta","es kostet",13],["hace calor","es ist heiß",13],["hace frío","es ist kalt",13],["está lloviendo","es regnet",13],["Alemania","Deutschland",13],["norte","Norden",13],["español","Spanisch",13],["inglés","Englisch",13],["vacaciones","Urlaub",13],["mesa","Tisch",13],["carta","Speisekarte",13],["cuenta","Rechnung",13],["tarjeta","Karte (zum Bezahlen)",13],["caña","kleines Bier vom Fass",13],["sin gas","ohne Kohlensäure",13],["tostada","Toast",13],["para llevar","zum Mitnehmen",13],["picante","scharf",13],["vegetariano / vegetariana","vegetarisch",13],["kilo","Kilo",13],["bolsa","Tüte",13],["derecha","rechts",13],["izquierda","links",13],["todo recto","geradeaus",13],["ayuda","Hilfe",13],["autocaravana","Wohnmobil",13],["sitio","Stellplatz / freier Platz",13],["reserva","Reservierung",13],["electricidad","Strom",13],["ducha / duchas","Dusche / Duschen",13],["contraseña","Passwort",13],["wifi","WLAN",13],["tiempo libre","Freizeit",13],["naturaleza","Natur",13],["fútbol","Fußball",13],["despacio","langsam (wie?)",13],["perfecto","perfekt",13]);
 WORDS.it.push(["come stai","wie geht es dir",13],["come sta","wie geht es Ihnen",13],["buongiorno","guten Morgen / guten Tag",13],["buonasera","guten Abend",13],["così così","geht so",13],["piacere","freut mich / Vergnügen",13],["a presto","bis bald",13],["a dopo","bis später",13],["a domani","bis morgen",13],["ci vediamo","wir sehen uns",13],["buon viaggio","gute Reise",13],["grazie mille","vielen Dank",13],["che peccato","wie schade",13],["davvero","wirklich",13],["hai","du hast",13],["avete","ihr habt / Sie haben",13],["può","er/sie kann / Sie können",13],["parla","er/sie spricht / Sie sprechen",13],["abiti","du wohnst",13],["costa","es kostet",13],["quant'è","wie viel macht das",13],["dov'è","wo ist",13],["fa freddo","es ist kalt",13],["piove","es regnet",13],["Germania","Deutschland",13],["nord","Norden",13],["italiano","Italienisch",13],["inglese","Englisch",13],["vacanza","Urlaub",13],["tavolo","Tisch",13],["menù","Speisekarte",13],["conto","Rechnung",13],["carta","Karte (zum Bezahlen)",13],["alla spina","vom Fass",13],["naturale","still (Wasser)",13],["cornetto","Hörnchen / Croissant",13],["al banco","am Tresen",13],["portare via","mitnehmen",13],["piccante","scharf",13],["vegetariano / vegetariana","vegetarisch",13],["ottimo","bestens",13],["chilo","Kilo",13],["busta","Tüte",13],["destra","rechts",13],["sinistra","links",13],["dritto","geradeaus",13],["l'aiuto","die Hilfe",13],["a piedi","zu Fuß",13],["camper","Wohnmobil",13],["posto","Stellplatz / freier Platz",13],["prenotazione","Reservierung",13],["corrente","Strom",13],["doccia / docce","Dusche / Duschen",13],["password","Passwort",13],["wifi","WLAN",13],["tempo libero","Freizeit",13],["natura","Natur",13],["calcio","Fußball",13],["cucina","Küche",13],["lentamente","langsam (wie?)",13],["perfetto","perfekt",13]);
 WORDS.fr.push(["ça va","wie geht's / es geht",13],["bonsoir","guten Abend",13],["enchanté / enchantée","freut mich",13],["comme ci, comme ça","geht so",13],["à bientôt","bis bald",13],["à demain","bis morgen",13],["à plus tard","bis später",13],["merci beaucoup","vielen Dank",13],["excusez-moi","entschuldigen Sie",13],["bon voyage","gute Reise",13],["dommage","schade",13],["vrai","wahr",13],["moi","ich (betont)",13],["toi","du (betont)",13],["tu es","du bist",13],["tu as","du hast",13],["vous avez","Sie haben / ihr habt",13],["vous parlez","Sie sprechen / ihr sprecht",13],["tu habites","du wohnst",13],["ça coûte","das kostet",13],["il fait beau","es ist schönes Wetter",13],["il fait chaud","es ist warm",13],["il fait froid","es ist kalt",13],["il pleut","es regnet",13],["Allemagne","Deutschland",13],["nord","Norden",13],["français","Französisch",13],["anglais","Englisch",13],["vacances","Urlaub",13],["table","Tisch",13],["carte","Karte / Speisekarte",13],["l'addition","die Rechnung",13],["pression","vom Fass",13],["carafe d'eau","Karaffe Wasser",13],["croissant","Croissant",13],["sur place","zum Hieressen / vor Ort",13],["à emporter","zum Mitnehmen",13],["plat du jour","Tagesgericht",13],["épicé","scharf",13],["végétarien / végétarienne","vegetarisch",13],["kilo","Kilo",13],["sac","Tüte / Tasche",13],["à droite","rechts",13],["à gauche","links",13],["tout droit","geradeaus",13],["à pied","zu Fuß",13],["aide","Hilfe",13],["camping-car","Wohnmobil",13],["réservation","Reservierung",13],["l'électricité","der Strom",13],["douche / douches","Dusche / Duschen",13],["mot de passe","Passwort",13],["wifi","WLAN",13],["temps libre","Freizeit",13],["nature","Natur",13],["foot","Fußball",13],["cuisine","Küche",13],["lentement","langsam (wie?)",13],["parfait","perfekt",13]);
+WGROUPS[14]="Gesundheit & Fahrzeug";
+WORDS.es.push(["médico", "Arzt", 14],["cabeza", "Kopf", 14],["dolor", "Schmerz / Schmerzen", 14],["fiebre", "Fieber", 14],["receta", "Rezept", 14],["alérgico / alérgica", "allergisch", 14],["me encuentro", "ich fühle mich", 14],["pastilla", "Tablette", 14],["tos", "Husten", 14],["garganta", "Hals", 14],["barriga", "Bauch", 14],["espalda", "Rücken", 14],["diente", "Zahn", 14],["mano", "Hand", 14],["pie", "Fuß", 14],["pierna", "Bein", 14],["enfermo", "krank", 14],["herida", "Wunde", 14],["ambulancia", "Krankenwagen", 14],["seguro", "Versicherung", 14],["vez / veces", "Mal / Male", 14],["taller", "Werkstatt", 14],["diésel", "Diesel", 14],["gasolina", "Benzin", 14],["lleno", "voll", 14],["rueda", "Rad / Reifen", 14],["pinchado / pinchada", "platt (Reifen)", 14],["arranca", "es springt an", 14],["batería", "Batterie", 14],["aceite", "Öl", 14],["motor", "Motor", 14],["freno", "Bremse", 14],["llave", "Schlüssel", 14],["roto", "kaputt", 14],["tarda", "es dauert", 14],["aparcamiento", "Parkplatz", 14]);
+WORDS.it.push(["medico", "Arzt", 14],["testa", "Kopf", 14],["dolore", "Schmerz / Schmerzen", 14],["febbre", "Fieber", 14],["ricetta", "Rezept", 14],["allergico / allergica", "allergisch", 14],["mi sento", "ich fühle mich", 14],["pastiglia", "Tablette", 14],["tosse", "Husten", 14],["gola", "Hals", 14],["pancia", "Bauch", 14],["schiena", "Rücken", 14],["dente", "Zahn", 14],["mano", "Hand", 14],["piede / piedi", "Fuß / Füße", 14],["gamba", "Bein", 14],["malato", "krank", 14],["ferita", "Wunde", 14],["ambulanza", "Krankenwagen", 14],["assicurazione", "Versicherung", 14],["volta / volte", "Mal / Male", 14],["officina", "Werkstatt", 14],["gasolio", "Diesel", 14],["benzina", "Benzin", 14],["pieno", "voll", 14],["gomma", "Reifen", 14],["a terra", "platt (Reifen)", 14],["parte", "er/sie fährt ab / springt an", 14],["batteria", "Batterie", 14],["olio", "Öl", 14],["motore", "Motor", 14],["freno", "Bremse", 14],["chiave", "Schlüssel", 14],["rotto", "kaputt", 14],["serve", "man braucht", 14],["ci vuole", "es dauert", 14],["parcheggio", "Parkplatz", 14]);
+WORDS.fr.push(["médecin", "Arzt", 14],["tête", "Kopf", 14],["douleur", "Schmerz / Schmerzen", 14],["fièvre", "Fieber", 14],["ordonnance", "Rezept", 14],["allergique", "allergisch", 14],["je me sens", "ich fühle mich", 14],["contre", "gegen", 14],["comprimé", "Tablette", 14],["toux", "Husten", 14],["gorge", "Hals", 14],["ventre", "Bauch", 14],["dos", "Rücken", 14],["dent", "Zahn", 14],["main", "Hand", 14],["pied", "Fuß", 14],["jambe", "Bein", 14],["malade", "krank", 14],["blessure", "Wunde", 14],["ambulance", "Krankenwagen", 14],["assurance", "Versicherung", 14],["fois", "Mal", 14],["il faut", "man braucht / man muss", 14],["garage", "Werkstatt", 14],["gazole", "Diesel", 14],["essence", "Benzin", 14],["plein", "voll", 14],["pneu", "Reifen", 14],["crevé", "platt (Reifen)", 14],["démarre", "es springt an", 14],["batterie", "Batterie", 14],["huile", "Öl", 14],["moteur", "Motor", 14],["frein", "Bremse", 14],["clé", "Schlüssel", 14],["cassé", "kaputt", 14],["ça prend", "es dauert", 14],["parking", "Parkplatz", 14]);
+WORDS.pl=[["tak", "ja", 0],["nie", "nein / nicht", 0],["i", "und", 0],["ale", "aber", 0],["bo", "weil", 0],["też", "auch", 0],["bardzo", "sehr", 0],["więcej", "mehr", 0],["dobrze", "gut (wie?)", 0],["źle", "schlecht (wie?)", 0],["tu / tutaj", "hier", 0],["tam", "dort", 0],["teraz", "jetzt", 0],["dzisiaj", "heute", 0],["jutro", "morgen", 0],["zawsze", "immer", 0],["nigdy", "nie", 0],["już", "schon", 0],["jeszcze", "noch", 0],["z", "mit / aus", 0],["bez", "ohne", 0],["dla", "für", 0],["w", "in", 0],["na", "auf", 0],["do", "zu / nach / bis", 0],["od", "von / seit", 0],["proszę", "bitte", 0],["dziękuję", "danke", 0],["przepraszam", "Entschuldigung", 0],["trochę", "ein bisschen", 0],["tylko", "nur", 0],["co", "was", 1],["kto", "wer", 1],["gdzie", "wo", 1],["kiedy", "wann", 1],["jak", "wie", 1],["ile", "wie viel", 1],["dlaczego", "warum", 1],["skąd", "woher", 1],["który / która", "welche(r)", 1],["ja", "ich", 2],["ty", "du", 2],["on", "er", 2],["ona", "sie (eine Frau)", 2],["pan", "Herr / Sie (zum Mann)", 2],["pani", "Dame / Sie (zur Frau)", 2],["my", "wir", 2],["oni", "sie (mehrere)", 2],["mój / moja", "mein / meine", 2],["twój / twoja", "dein / deine", 2],["jestem", "ich bin", 3],["jest", "er/sie/es ist", 3],["mam", "ich habe", 3],["chcę", "ich möchte / will", 3],["mogę", "ich kann", 3],["muszę", "ich muss", 3],["wiem", "ich weiß", 3],["idę", "ich gehe", 3],["jadę", "ich fahre", 3],["robię", "ich mache", 3],["mówię", "ich spreche", 3],["rozumiem", "ich verstehe", 3],["jem", "ich esse", 3],["piję", "ich trinke", 3],["mieszkam", "ich wohne", 3],["pracuję", "ich arbeite", 3],["lubię", "ich mag", 3],["kocham", "ich liebe", 3],["potrzebuję", "ich brauche", 3],["widzę", "ich sehe", 3],["szukam", "ich suche", 3],["kupuję", "ich kaufe", 3],["płacę", "ich zahle", 3],["wezmę", "ich nehme", 3],["poproszę", "ich hätte gern", 3],["czekam", "ich warte", 3],["znam", "ich kenne", 3],["myślę", "ich denke", 3],["czytam", "ich lese", 3],["piszę", "ich schreibe", 3],["słucham", "ich höre zu", 3],["śpię", "ich schlafe", 3],["podróżuję", "ich reise", 3],["gotuję", "ich koche", 3],["pomagam", "ich helfe", 3],["uczę się", "ich lerne", 3],["nazywam się", "ich heiße", 3],["dzień", "Tag", 4],["noc", "Nacht", 4],["tydzień", "Woche", 4],["rok", "Jahr", 4],["godzina", "Stunde", 4],["czas", "Zeit", 4],["dom", "Haus / Zuhause", 4],["człowiek", "Mensch", 4],["woda", "Wasser", 4],["jedzenie", "Essen", 4],["pieniądze", "Geld", 4],["przyjaciel", "Freund", 4],["rodzina", "Familie", 4],["ludzie", "Leute", 4],["rzecz", "Sache / Ding", 4],["miasto", "Stadt", 4],["ulica", "Straße", 4],["dobry", "gut", 5],["zły", "schlecht", 5],["duży", "groß", 5],["mały", "klein", 5],["nowy", "neu", 5],["stary", "alt", 5],["dużo", "viel", 5],["mało", "wenig", 5],["wszystko", "alles", 5],["ładny / ładna", "schön", 5],["piękny", "wunderschön", 5],["drogi", "teuer", 5],["tani", "billig", 5],["pyszny", "lecker", 5],["łatwy", "einfach", 5],["trudny", "schwierig", 5],["ważny", "wichtig", 5],["daleko", "weit weg", 5],["blisko", "nah", 5],["otwarty", "offen", 5],["zamknięty", "geschlossen", 5],["wolny", "frei", 5],["zmęczony", "müde", 5],["szybko", "schnell", 5],["wolniej", "langsamer", 5],["jeden", "eins", 6],["dwa", "zwei", 6],["trzy", "drei", 6],["cztery", "vier", 6],["pięć", "fünf", 6],["sześć", "sechs", 6],["siedem", "sieben", 6],["osiem", "acht", 6],["dziewięć", "neun", 6],["dziesięć", "zehn", 6],["dwadzieścia", "zwanzig", 6],["sto", "hundert", 6],["tysiąc", "tausend", 6],["chleb", "Brot", 7],["mięso", "Fleisch", 7],["ryba", "Fisch", 7],["kurczak", "Hähnchen", 7],["jajko", "Ei", 7],["ser", "Käse", 7],["warzywa", "Gemüse", 7],["owoce", "Obst", 7],["zupa", "Suppe", 7],["ziemniak", "Kartoffel", 7],["mleko", "Milch", 7],["kawa", "Kaffee", 7],["herbata", "Tee", 7],["piwo", "Bier", 7],["wino", "Wein", 7],["sok", "Saft", 7],["śniadanie", "Frühstück", 7],["obiad", "Mittagessen", 7],["kolacja", "Abendessen", 7],["rachunek", "Rechnung", 7],["stolik", "Tisch (im Lokal)", 7],["karta", "Karte / Speisekarte", 7],["samochód", "Auto", 8],["autobus", "Bus", 8],["pociąg", "Zug", 8],["samolot", "Flugzeug", 8],["rower", "Fahrrad", 8],["dworzec", "Bahnhof", 8],["lotnisko", "Flughafen", 8],["bilet", "Fahrkarte / Ticket", 8],["plaża", "Strand", 8],["morze", "Meer", 8],["góra", "Berg", 8],["wieś", "Dorf", 8],["centrum", "Zentrum", 8],["sklep", "Laden", 8],["targ", "Markt", 8],["apteka", "Apotheke", 8],["szpital", "Krankenhaus", 8],["bank", "Bank", 8],["hotel", "Hotel", 8],["restauracja", "Restaurant", 8],["toaleta", "Toilette", 8],["stacja benzynowa", "Tankstelle", 8],["kamper", "Wohnmobil", 8],["mężczyzna", "Mann", 9],["kobieta", "Frau", 9],["dziecko", "Kind", 9],["syn", "Sohn", 9],["córka", "Tochter", 9],["ojciec", "Vater", 9],["matka", "Mutter", 9],["brat", "Bruder", 9],["siostra", "Schwester", 9],["mąż", "Ehemann", 9],["żona", "Ehefrau", 9],["poniedziałek", "Montag", 10],["wtorek", "Dienstag", 10],["środa", "Mittwoch", 10],["czwartek", "Donnerstag", 10],["piątek", "Freitag", 10],["sobota", "Samstag", 10],["niedziela", "Sonntag", 10],["weekend", "Wochenende", 10],["wczoraj", "gestern", 10],["rano", "morgens", 10],["wieczorem", "abends", 10],["później", "später", 10],["wcześnie", "früh", 10],["późno", "spät", 10],["słońce", "Sonne", 11],["deszcz", "Regen", 11],["wiatr", "Wind", 11],["śnieg", "Schnee", 11],["pogoda", "Wetter", 11],["zimno", "kalt", 11],["ciepło", "warm", 11],["gorąco", "heiß", 11],["drzewo", "Baum", 11],["kwiat", "Blume", 11],["pies", "Hund", 11],["kot", "Katze", 11],["rzeka", "Fluss", 11],["las", "Wald", 11],["cześć", "hallo / tschüss", 12],["dzień dobry", "guten Tag", 12],["do widzenia", "auf Wiedersehen", 12],["na razie", "bis dann", 12],["miło mi", "freut mich", 12],["mam na imię", "ich heiße (Vorname)", 12],["może", "vielleicht", 12],["coś", "etwas", 12],["nic", "nichts", 12],["naprawdę", "wirklich", 12],["razem", "zusammen", 12],["jeszcze raz", "noch einmal", 12],["prosto", "geradeaus", 12],["w prawo", "nach rechts", 12],["w lewo", "nach links", 12],["oczywiście", "natürlich", 12],["pomocy", "Hilfe", 12],["to", "das", 13],["jesteś", "du bist", 13],["masz", "du hast", 13],["kosztuje", "es kostet", 13],["znaczy", "es bedeutet", 13],["jak się masz", "wie geht es dir", 13],["pada deszcz", "es regnet", 13],["Niemcy", "Deutschland", 13],["wakacje", "Urlaub", 13],["po polsku", "auf Polnisch", 13],["po angielsku", "auf Englisch", 13]];
+WORDS.ja=[["はい", "ja", 0, "hai"],["いいえ", "nein", 0, "iie"],["と", "und", 0, "to"],["でも", "aber", 0, "demo"],["も", "auch", 0, "mo"],["とても", "sehr", 0, "totemo"],["もっと", "mehr", 0, "motto"],["ここ", "hier", 0, "koko"],["そこ", "dort (bei dir)", 0, "soko"],["あそこ", "dort drüben", 0, "asoko"],["今", "jetzt", 0, "ima"],["今日", "heute", 0, "kyō"],["明日", "morgen", 0, "ashita"],["昨日", "gestern", 0, "kinō"],["いつも", "immer", 0, "itsumo"],["もう", "schon", 0, "mō"],["まだ", "noch", 0, "mada"],["少し", "ein bisschen", 0, "sukoshi"],["たくさん", "viel", 0, "takusan"],["だけ", "nur", 0, "dake"],["お願いします", "bitte (ich hätte gern)", 0, "onegai shimasu"],["ください", "bitte geben Sie", 0, "kudasai"],["ありがとう", "danke", 0, "arigatō"],["すみません", "Entschuldigung", 0, "sumimasen"],["何", "was", 1, "nan / nani"],["誰", "wer", 1, "dare"],["どこ", "wo", 1, "doko"],["いつ", "wann", 1, "itsu"],["どう", "wie", 1, "dō"],["いくら", "wie viel (Geld)", 1, "ikura"],["どうして", "warum", 1, "dōshite"],["どちら", "wo / wohin (höflich)", 1, "dochira"],["どれ", "welches", 1, "dore"],["私", "ich", 2, "watashi"],["あなた", "du / Sie", 2, "anata"],["彼", "er", 2, "kare"],["彼女", "sie (eine Frau)", 2, "kanojo"],["私たち", "wir", 2, "watashitachi"],["これ", "das hier", 2, "kore"],["それ", "das da", 2, "sore"],["私の", "mein", 2, "watashi no"],["です", "ist / bin", 3, "desu"],["あります", "es gibt (Dinge)", 3, "arimasu"],["います", "ist da (Personen)", 3, "imasu"],["行きます", "ich gehe / fahre", 3, "ikimasu"],["来ます", "ich komme", 3, "kimasu"],["します", "ich mache", 3, "shimasu"],["話します", "ich spreche", 3, "hanashimasu"],["わかります", "ich verstehe", 3, "wakarimasu"],["わかりません", "ich verstehe nicht", 3, "wakarimasen"],["食べます", "ich esse", 3, "tabemasu"],["飲みます", "ich trinke", 3, "nomimasu"],["住んでいます", "ich wohne", 3, "sunde imasu"],["働きます", "ich arbeite", 3, "hatarakimasu"],["見ます", "ich sehe / schaue", 3, "mimasu"],["聞きます", "ich höre", 3, "kikimasu"],["読みます", "ich lese", 3, "yomimasu"],["書きます", "ich schreibe", 3, "kakimasu"],["買います", "ich kaufe", 3, "kaimasu"],["払います", "ich zahle", 3, "haraimasu"],["待ちます", "ich warte", 3, "machimasu"],["寝ます", "ich schlafe", 3, "nemasu"],["起きます", "ich stehe auf", 3, "okimasu"],["旅行します", "ich reise", 3, "ryokō shimasu"],["勉強します", "ich lerne", 3, "benkyō shimasu"],["手伝います", "ich helfe", 3, "tetsudaimasu"],["探します", "ich suche", 3, "sagashimasu"],["思います", "ich denke", 3, "omoimasu"],["好きです", "ich mag", 3, "suki desu"],["欲しいです", "ich möchte (etwas haben)", 3, "hoshii desu"],["必要です", "ich brauche", 3, "hitsuyō desu"],["日", "Tag", 4, "hi"],["夜", "Nacht / Abend", 4, "yoru"],["一週間", "eine Woche", 4, "isshūkan"],["年", "Jahr", 4, "toshi"],["時間", "Zeit / Stunde", 4, "jikan"],["家", "Haus / Zuhause", 4, "ie"],["人", "Person / Mensch", 4, "hito"],["水", "Wasser", 4, "mizu"],["お金", "Geld", 4, "okane"],["友達", "Freund / Freundin", 4, "tomodachi"],["家族", "Familie", 4, "kazoku"],["物", "Sache / Ding", 4, "mono"],["町", "Stadt", 4, "machi"],["道", "Weg / Straße", 4, "michi"],["仕事", "Arbeit", 4, "shigoto"],["国", "Land", 4, "kuni"],["いい", "gut", 5, "ii"],["悪い", "schlecht", 5, "warui"],["大きい", "groß", 5, "ōkii"],["小さい", "klein", 5, "chiisai"],["新しい", "neu", 5, "atarashii"],["古い", "alt", 5, "furui"],["きれい", "schön / sauber", 5, "kirei"],["高い", "teuer / hoch", 5, "takai"],["安い", "billig", 5, "yasui"],["おいしい", "lecker", 5, "oishii"],["簡単", "einfach", 5, "kantan"],["難しい", "schwierig", 5, "muzukashii"],["大切", "wichtig", 5, "taisetsu"],["近い", "nah", 5, "chikai"],["遠い", "weit weg", 5, "tōi"],["疲れた", "müde", 5, "tsukareta"],["元気", "munter / gesund", 5, "genki"],["上手", "gut (im Können)", 5, "jōzu"],["下手", "schlecht (im Können)", 5, "heta"],["早い", "früh / schnell", 5, "hayai"],["ゆっくり", "langsam", 5, "yukkuri"],["すごい", "toll", 5, "sugoi"],["大丈夫", "alles okay", 5, "daijōbu"],["一", "eins", 6, "ichi"],["二", "zwei", 6, "ni"],["三", "drei", 6, "san"],["四", "vier", 6, "yon"],["五", "fünf", 6, "go"],["六", "sechs", 6, "roku"],["七", "sieben", 6, "nana"],["八", "acht", 6, "hachi"],["九", "neun", 6, "kyū"],["十", "zehn", 6, "jū"],["二十", "zwanzig", 6, "nijū"],["百", "hundert", 6, "hyaku"],["千", "tausend", 6, "sen"],["一万", "zehntausend", 6, "ichiman"],["一人", "eine Person", 6, "hitori"],["二人", "zwei Personen", 6, "futari"],["パン", "Brot", 7, "pan"],["ご飯", "Reis / Essen", 7, "gohan"],["肉", "Fleisch", 7, "niku"],["魚", "Fisch", 7, "sakana"],["鶏肉", "Hähnchen", 7, "toriniku"],["卵", "Ei", 7, "tamago"],["チーズ", "Käse", 7, "chīzu"],["野菜", "Gemüse", 7, "yasai"],["果物", "Obst", 7, "kudamono"],["寿司", "Sushi", 7, "sushi"],["牛乳", "Milch", 7, "gyūnyū"],["コーヒー", "Kaffee", 7, "kōhī"],["お茶", "Tee", 7, "ocha"],["ビール", "Bier", 7, "bīru"],["ワイン", "Wein", 7, "wain"],["ジュース", "Saft", 7, "jūsu"],["朝ご飯", "Frühstück", 7, "asagohan"],["昼ご飯", "Mittagessen", 7, "hirugohan"],["晩ご飯", "Abendessen", 7, "bangohan"],["メニュー", "Speisekarte", 7, "menyū"],["お会計", "Rechnung", 7, "o-kaikei"],["おすすめ", "Empfehlung", 7, "osusume"],["車", "Auto", 8, "kuruma"],["バス", "Bus", 8, "basu"],["電車", "Zug", 8, "densha"],["飛行機", "Flugzeug", 8, "hikōki"],["自転車", "Fahrrad", 8, "jitensha"],["駅", "Bahnhof", 8, "eki"],["空港", "Flughafen", 8, "kūkō"],["切符", "Fahrkarte / Ticket", 8, "kippu"],["海", "Meer", 8, "umi"],["山", "Berg", 8, "yama"],["村", "Dorf", 8, "mura"],["店", "Laden", 8, "mise"],["市場", "Markt", 8, "ichiba"],["スーパー", "Supermarkt", 8, "sūpā"],["薬局", "Apotheke", 8, "yakkyoku"],["病院", "Krankenhaus", 8, "byōin"],["銀行", "Bank", 8, "ginkō"],["ホテル", "Hotel", 8, "hoteru"],["レストラン", "Restaurant", 8, "resutoran"],["トイレ", "Toilette", 8, "toire"],["ガソリンスタンド", "Tankstelle", 8, "gasorin sutando"],["キャンピングカー", "Wohnmobil", 8, "kyanpingu kā"],["旅行", "Reise", 8, "ryokō"],["男の人", "Mann", 9, "otoko no hito"],["女の人", "Frau", 9, "onna no hito"],["子供", "Kind", 9, "kodomo"],["息子", "Sohn", 9, "musuko"],["娘", "Tochter", 9, "musume"],["父", "(mein) Vater", 9, "chichi"],["母", "(meine) Mutter", 9, "haha"],["兄弟", "Geschwister", 9, "kyōdai"],["夫", "(mein) Ehemann", 9, "otto"],["妻", "(meine) Ehefrau", 9, "tsuma"],["月曜日", "Montag", 10, "getsuyōbi"],["火曜日", "Dienstag", 10, "kayōbi"],["水曜日", "Mittwoch", 10, "suiyōbi"],["木曜日", "Donnerstag", 10, "mokuyōbi"],["金曜日", "Freitag", 10, "kin'yōbi"],["土曜日", "Samstag", 10, "doyōbi"],["日曜日", "Sonntag", 10, "nichiyōbi"],["週末", "Wochenende", 10, "shūmatsu"],["朝", "Morgen (früh am Tag)", 10, "asa"],["夕方", "früher Abend", 10, "yūgata"],["後で", "später", 10, "ato de"],["太陽", "Sonne", 11, "taiyō"],["雨", "Regen", 11, "ame"],["風", "Wind", 11, "kaze"],["雪", "Schnee", 11, "yuki"],["天気", "Wetter", 11, "tenki"],["暑い", "heiß", 11, "atsui"],["寒い", "kalt", 11, "samui"],["木", "Baum", 11, "ki"],["花", "Blume", 11, "hana"],["犬", "Hund", 11, "inu"],["猫", "Katze", 11, "neko"],["川", "Fluss", 11, "kawa"],["森", "Wald", 11, "mori"],["こんにちは", "guten Tag / hallo", 12, "konnichiwa"],["おはようございます", "guten Morgen", 12, "ohayō gozaimasu"],["こんばんは", "guten Abend", 12, "konbanwa"],["おやすみなさい", "gute Nacht", 12, "oyasumi nasai"],["さようなら", "auf Wiedersehen", 12, "sayōnara"],["またね", "bis dann", 12, "mata ne"],["はじめまして", "freut mich (erstes Treffen)", 12, "hajimemashite"],["よろしくお願いします", "auf gute Bekanntschaft", 12, "yoroshiku onegai shimasu"],["もう一度", "noch einmal", 12, "mō ichido"],["たぶん", "vielleicht", 12, "tabun"],["一緒に", "zusammen", 12, "issho ni"],["もちろん", "natürlich", 12, "mochiron"],["本当", "wirklich / wahr", 12, "hontō"],["そうですか", "ach so", 12, "sō desu ka"],["まっすぐ", "geradeaus", 12, "massugu"],["右", "rechts", 12, "migi"],["左", "links", 12, "hidari"],["助けて", "Hilfe", 12, "tasukete"],["ドイツ", "Deutschland", 13, "Doitsu"],["日本語", "Japanisch", 13, "nihongo"],["英語", "Englisch", 13, "eigo"],["カード", "Karte (zum Bezahlen)", 13, "kādo"],["近く", "in der Nähe", 13, "chikaku"],["話せますか", "können Sie sprechen", 13, "hanasemasu ka"],["払えますか", "kann ich zahlen", 13, "haraemasu ka"]];
 SCN.w={ic:"📚",t:"Wortschatz"};
 /* Grundform der Verben (Infinitiv) */
 const INF={
@@ -1171,6 +1309,18 @@ INF.it={"sono":"essere","è":"essere","c'è":"esserci","ci sono":"esserci","ho":
 Object.assign(INF.es,{eres:"ser",tienes:"tener",tiene:"tener",puede:"poder",habla:"hablar",vives:"vivir",cuesta:"costar"});
 Object.assign(INF.it,{hai:"avere",avete:"avere","può":"potere",parla:"parlare",abiti:"abitare",costa:"costare",piove:"piovere"});
 Object.assign(INF.fr,{"tu es":"être","tu as":"avoir","vous avez":"avoir","vous parlez":"parler","tu habites":"habiter","ça coûte":"coûter","il pleut":"pleuvoir"});
+Object.assign(INF.es,{"me encuentro":"encontrarse",arranca:"arrancar",tarda:"tardar"});
+Object.assign(INF.it,{"mi sento":"sentirsi",parte:"partire",serve:"servire","ci vuole":"volerci"});
+Object.assign(INF.fr,{"je me sens":"se sentir","il faut":"falloir","démarre":"démarrer","ça prend":"prendre"});
+INF.pl={"jestem": "być", "jest": "być", "mam": "mieć", "chcę": "chcieć", "mogę": "móc", "muszę": "musieć", "wiem": "wiedzieć", "idę": "iść", "jadę": "jechać", "robię": "robić", "mówię": "mówić", "rozumiem": "rozumieć", "jem": "jeść", "piję": "pić", "mieszkam": "mieszkać", "pracuję": "pracować", "lubię": "lubić", "kocham": "kochać", "potrzebuję": "potrzebować", "widzę": "widzieć", "szukam": "szukać", "kupuję": "kupować", "płacę": "płacić", "wezmę": "wziąć", "poproszę": "poprosić", "czekam": "czekać", "znam": "znać", "myślę": "myśleć", "czytam": "czytać", "piszę": "pisać", "słucham": "słuchać", "śpię": "spać", "podróżuję": "podróżować", "gotuję": "gotować", "pomagam": "pomagać", "uczę się": "uczyć się", "nazywam się": "nazywać się", "jesteś": "być", "masz": "mieć", "kosztuje": "kosztować", "znaczy": "znaczyć"};
+INF.ja={"です": "da", "あります": "aru", "います": "iru", "行きます": "iku", "来ます": "kuru", "します": "suru", "話します": "hanasu", "わかります": "wakaru", "わかりません": "wakaru", "食べます": "taberu", "飲みます": "nomu", "住んでいます": "sumu", "働きます": "hataraku", "見ます": "miru", "聞きます": "kiku", "読みます": "yomu", "書きます": "kaku", "買います": "kau", "払います": "harau", "待ちます": "matsu", "寝ます": "neru", "起きます": "okiru", "旅行します": "ryokō suru", "勉強します": "benkyō suru", "手伝います": "tetsudau", "探します": "sagasu", "思います": "omou", "好きです": "suki", "欲しいです": "hoshii", "必要です": "hitsuyō", "話せますか": "hanaseru", "払えますか": "haraeru"};
+
+/* Artikel der Hauptwörter (nur Anzeige und Ton; WORDS bleibt ohne Artikel, damit das Zuordnen zu den Sätzen klappt) */
+const ART={};
+{ const add=(lc,o)=>{ const m=ART[lc]={}; for(const a in o) o[a].split("|").forEach(w=>{ m[w]=a+(a.endsWith("'")?"":" ")+w; }); }, full=(lc,o)=>Object.assign(ART[lc],o);
+  add("es",{"el": "día|año|tiempo|agua|dinero|amigo|pan|pescado|pollo|huevo|queso|jamón|arroz|tomate|azúcar|café|té|vino|zumo|desayuno|almuerzo|postre|coche|autobús|tren|avión|aeropuerto|billete|mar|pueblo|centro|mercado|supermercado|hospital|banco|hotel|restaurante|baño|hombre|niño|hijo|padre|hermano|marido|señor|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana|mes|minuto|sol|viento|calor|árbol|perro|gato|río|bosque|norte|español|inglés|kilo|sitio|wifi|tiempo libre|fútbol|médico|dolor|diente|pie|taller|diésel|aceite|motor|freno|aparcamiento|seguro", "la": "noche|semana|hora|casa|persona|comida|familia|gente|cosa|ciudad|calle|carne|verdura|fruta|ensalada|patata|sal|leche|cerveza|cena|bicicleta|estación|playa|montaña|tienda|farmacia|plaza|carretera|gasolinera|mujer|niña|hija|madre|hermana|señora|lluvia|nube|flor|mesa|carta|cuenta|tarjeta|caña|tostada|bolsa|ayuda|autocaravana|reserva|electricidad|contraseña|naturaleza|cabeza|fiebre|receta|pastilla|tos|garganta|barriga|espalda|mano|pierna|herida|ambulancia|gasolina|rueda|batería|llave", "los": "padres", "las": "vacaciones"}); full("es",{"novio / novia": "el novio / la novia", "ducha / duchas": "la ducha / las duchas", "vez / veces": "la vez / las veces"});
+  add("it",{"il": "giorno|tempo|cibo|pane|pesce|pollo|formaggio|prosciutto|riso|pomodoro|sale|latte|caffè|tè|vino|succo|pranzo|treno|biglietto|mare|paese|centro|negozio|mercato|supermercato|ristorante|bagno|distributore|bambino|figlio|padre|fratello|marito|signore|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|fine settimana|mese|minuto|sole|vento|fiore|cane|gatto|fiume|bosco|nord|tavolo|menù|conto|cornetto|chilo|camper|posto|wifi|tempo libero|calcio|medico|dolore|dente|gasolio|motore|freno|parcheggio", "lo": "zucchero", "la": "notte|settimana|casa|persona|famiglia|gente|città|strada|carne|verdura|frutta|patata|birra|colazione|cena|macchina|bicicletta|stazione|spiaggia|montagna|farmacia|banca|piazza|donna|figlia|madre|sorella|moglie|signora|domenica|pioggia|nuvola|Germania|vacanza|carta|busta|prenotazione|corrente|password|natura|cucina|testa|febbre|ricetta|pastiglia|tosse|gola|pancia|schiena|mano|gamba|ferita|benzina|gomma|batteria|chiave", "l'": "anno|ora|acqua|uovo|insalata|autobus|aereo|aeroporto|ospedale|albergo|autostrada|uomo|albero|italiano|inglese|ambulanza|assicurazione|officina|olio", "i": "soldi|genitori"}); full("it",{"amico / amica": "l'amico / l'amica", "ragazzo / ragazza": "il ragazzo / la ragazza", "doccia / docce": "la doccia / le docce", "piede / piedi": "il piede / i piedi", "volta / volte": "la volta / le volte"});
+  add("fr",{"le": "jour|temps|repas|pain|poisson|poulet|fromage|jambon|riz|sel|sucre|lait|café|thé|vin|jus|petit-déjeuner|déjeuner|dîner|dessert|bus|train|vélo|billet|village|centre-ville|magasin|marché|supermarché|restaurant|fils|père|frère|mari|bébé|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|week-end|mois|soleil|vent|nuage|chien|chat|nord|français|croissant|plat du jour|kilo|sac|camping-car|mot de passe|wifi|temps libre|foot|médecin|comprimé|ventre|dos|pied|garage|gazole|pneu|moteur|frein|parking", "la": "nuit|semaine|maison|personne|famille|chose|ville|rue|viande|salade|pomme de terre|tomate|bière|voiture|gare|plage|mer|montagne|pharmacie|banque|place|route|station-service|femme|fille|mère|sœur|minute|pluie|chaleur|rivière|forêt|fleur|table|carte|carafe d'eau|réservation|nature|cuisine|tête|douleur|fièvre|toux|gorge|dent|main|jambe|blessure|batterie|clé|fois", "l'": "heure|eau|argent|œuf|avion|aéroport|hôpital|hôtel|homme|enfant|arbre|Allemagne|anglais|aide|ordonnance|ambulance|assurance|essence|huile", "les": "gens|légumes|fruits|toilettes|parents|vacances"}); full("fr",{"an / année": "l'an / l'année", "ami / amie": "l'ami / l'amie", "copain / copine": "le copain / la copine", "douche / douches": "la douche / les douches"}); }
 
 /* ============ Speicher ============ */
 const mem={};
@@ -1192,9 +1342,11 @@ const scnTitle=(id,l=lng())=>(l.s[id]&&l.s[id].t)||SCN[id].t;
 function phrases(id,lc=S.lang){ const l=L[lc]; return (l.s[id]?.ph||[]).map((p,i)=>({t:p[0],de:p[1],r:p[2]||"",key:lc+"|"+id+"|"+i,scn:id})); }
 function allPhrases(lc=S.lang){ return L[lc].order.flatMap(id=>phrases(id,lc)); }
 function byKey(key){ const [lc,id,i]=key.split("|");
-  if(id==="w"){ const w=WORDS[lc]?.[+i]; return w?{t:w[0],de:w[1],r:w[3]||"",key,scn:"w",lc,g:w[2],inf:w[2]===3||w[2]===13?(INF[lc]?.[w[0]]||""):""}:null; }
+  if(id==="w"){ const w=WORDS[lc]?.[+i]; return w?{t:ART[lc]?.[w[0]]||w[0],w:noSpace(lc)&&w[3]?w[3]:w[0],de:w[1],r:w[3]||"",key,scn:"w",lc,g:w[2],inf:w[2]===3||w[2]>=13?(INF[lc]?.[w[0]]||""):""}:null; }
   const p=L[lc]?.s[id]?.ph[+i]; return p?{t:p[0],de:p[1],r:p[2]||"",key,scn:id,lc}:null; }
 function tgtHTML(t,r,lc=S.lang,inf){ const l=L[lc]; return `${inf?`<div class="inf">(${esc(inf)})</div>`:""}<div class="tgt" lang="${l.code}"${l.rtl?' dir="rtl"':''}>${esc(t)}</div>${r?`<div class="rom">${esc(r)}</div>`:""}`; }
+
+const romS=p=>p.r?` <small class="rs">${esc(p.r)}</small>`:"";
 
 /* ============ Sprachausgabe ============ */
 let voices=[];
@@ -1216,8 +1368,8 @@ function speak(text,opts={}){
 }
 
 /* ============ Wiederholung (Leitner) ============ */
-const IV=[0,1,2,4,8,21].map(d=>d*864e5);
-const FACH_TXT=["sofort","nach 1 Tag","nach 2 Tagen","nach 4 Tagen","nach 8 Tagen","nach 3 Wochen"];
+const IV=[1,1,2,4,8,21].map(d=>d*864e5);
+const FACH_TXT=["am nächsten Tag","nach 1 Tag","nach 2 Tagen","nach 4 Tagen","nach 8 Tagen","nach 3 Wochen"];
 function saveSrs(){ store.set("srs",srs); updateBadge(); try{ checkUnlocks(); }catch(e){} }
 function addDeck(key){ if(!srs[key]){ srs[key]={b:0,d:Date.now()}; saveSrs(); } }
 function removeDeck(key){ delete srs[key]; saveSrs(); }
@@ -1272,7 +1424,7 @@ function kastenHTML(keys,opts={}){
   return `<div class="kasten${opts.static?" static":""}">`+c.map((n,b)=>`<button class="fach f${b}${opts.on===b?" on":""}" style="flex:${flex[b]};height:${hh[b]}px" ${opts.static?"tabindex=-1":`data-fach="${b}"`}><span class="cards" style="height:${n?Math.max(10,Math.round(n/max*88)):0}%"></span><span class="num">${n}</span><span class="fl">Fach ${b}</span></button>`).join("")+`</div>`;
 }
 function fselHTML(k){ const f=fachOf(k); return `<select class="fsel" data-fsel="${k}" aria-label="Fach"><option value="-1" ${f<0?"selected":""}>neu</option>${[0,1,2,3,4,5].map(b=>`<option value="${b}" ${f===b?"selected":""}>Fach ${b}</option>`).join("")}</select>`; }
-function wrowHTML(k,l){ const p=byKey(k); return `<div class="wrow"><div class="w" lang="${l.code}">${p.inf?`<div class="inf">(${esc(p.inf)})</div>`:""}${esc(p.t)}</div><div class="g">${esc(p.de)}</div><button class="ib" data-say="${k}">🔊</button>${fselHTML(k)}</div>`; }
+function wrowHTML(k,l){ const p=byKey(k); return `<div class="wrow"><div class="w" lang="${l.code}">${p.inf?`<div class="inf">(${esc(p.inf)})</div>`:""}${esc(p.t)}${romS(p)}</div><div class="g">${esc(p.de)}</div><button class="ib" data-say="${k}">🔊</button>${fselHTML(k)}</div>`; }
 function wordsHTML(){
   const l=lng(), list=WORDS[S.lang];
   if(!list) return `<div class="sec">Wortschatz · ${esc(l.name)}</div><div class="card empty"><div style="font-size:42px">📚</div><h3 style="margin:8px 0">Kommt noch</h3><button class="btn" data-lang="es">Zu Spanisch</button></div>`;
@@ -1323,6 +1475,7 @@ function startLearn(keys,back="words"){
   for(let i=0;i<keys.length;i+=3){ const ch=keys.slice(i,i+3);
     ch.forEach(k=>steps.push({k,ty:"intro"})); shuffle(ch).forEach(k=>steps.push({k,ty:"mcDE"})); shuffle(ch).forEach(k=>steps.push({k,ty:"mcT"})); }
   shuffle(keys).forEach(k=>steps.push({k,ty:"listen"}));
+  shuffle(keys).filter(k=>spellText(k).length>2).forEach(k=>steps.push({k,ty:"spell"}));
   shuffle(keys).forEach(k=>steps.push({k,ty:"recall"}));
   LS={back,keys,steps,i:0,ans:null,flip:false,opts:null,res:{}};
   S.view="wlearn"; prepStep(); render(); window.scrollTo(0,0);
@@ -1331,7 +1484,7 @@ const meanings=de=>de.replace(/\([^)]*\)/g,"").toLowerCase().split("/").map(x=>x
 const sameMeaning=(a,b)=>{ const m=meanings(a); return meanings(b).some(x=>m.includes(x)); };
 function wordOpts(key){
   const p=byKey(key), lc=key.split("|")[0], me=+key.split("|")[2], list=WORDS[lc];
-  const ok=i=>i!==me&&!sameMeaning(list[i][1],p.de)&&list[i][0]!==p.t;
+  const ok=i=>i!==me&&!sameMeaning(list[i][1],p.de)&&list[i][0]!==list[me][0];
   // Ablenker aus bekannten Wörtern (diese Runde + Karteikasten), damit Ausschlussverfahren nicht hilft
   const idx=k=>+k.split("|")[2], grp=a=>[...a.filter(i=>list[i][2]===p.g),...a.filter(i=>list[i][2]!==p.g)];
   const sess=grp(shuffle((LS?LS.keys:[]).map(idx).filter(ok)));
@@ -1340,7 +1493,30 @@ function wordOpts(key){
   const pick=[...sess.slice(0,2),...deck,...sess.slice(2),...rest].filter((i,j,a)=>a.findIndex(x=>list[x][1]===list[i][1]||list[x][0]===list[i][0])===j).slice(0,3);
   return shuffle([p,...pick.map(i=>byKey(lc+"|w|"+i))]);
 }
-function prepStep(){ const s=LS.steps[LS.i]; LS.ans=null; LS.flip=false; LS.opts=s&&["mcDE","mcT","listen"].includes(s.ty)?wordOpts(s.k):null;
+// Wort selbst zusammensetzen: ein Wort aus Buchstaben, eine Wendung aus Wörtern – falsche Kacheln sind dabei
+const spellText=k=>byKey(k).w.split(/\s*\/\s*/)[0].toLowerCase().replace(/[¡¿.,!?]/g,"");
+function newSpell(k){
+  const lc=k.split("|")[0], t=spellText(k), multi=t.includes(" "), target=multi?t.split(/\s+/):[...t];
+  const from=multi?(WORDS[lc]||[]).flatMap(w=>wAlts(lc,w)).filter(x=>!x.includes(" ")):[...(EXTRA_LETTERS[lc]||"")+"abcdeilmnorstu"];
+  const extra=shuffle([...new Set(from)].filter(x=>!target.includes(x))).slice(0,3);
+  let tiles; do{ tiles=shuffle([...target,...extra]).map((c,id)=>({c,id})); }while(tiles.slice(0,target.length).every((x,i)=>x.c===target[i]));
+  return {multi,target,tiles,built:[],marks:null,tries:0,ok:false};
+}
+function spellHTML(p){
+  const x=LS.sp, cls=x.multi?"tile":"tile lt", code=lng().code, used=new Set(x.built);
+  let h=`<div class="card prompt"><b>${x.multi?"Bilde die Wendung":"Bilde das Wort"}</b>„${esc(p.de)}“</div>
+  <div class="field${x.ok?" ok":x.marks?" bad":""}" id="field">${x.built.length?x.built.map((id,i)=>`<button class="${cls}${x.marks?(x.marks[i]?" good":" wrong"):""}" data-pb="${id}" lang="${code}" ${x.ok?"disabled":""}>${esc(x.tiles[id].c)}</button>`).join(""):`<span class="ph">…</span>`}</div>`;
+  if(x.ok) return h+`<div class="fb good">✓${tgtHTML(p.t,p.r,S.lang,p.inf)}</div><div class="rowbtn"><button class="btn ghost" data-say="${p.key}">🔊</button><button class="btn" data-act="lsNext" style="flex:2">Weiter ›</button></div>`;
+  if(x.tries>=2) h+=`<div class="sol">${tgtHTML(p.t,p.r)}</div>`;
+  return h+`<div class="pool">${x.tiles.filter(q=>!used.has(q.id)).map(q=>`<button class="${cls}" data-pl="${q.id}" lang="${code}">${esc(q.c)}</button>`).join("")}</div>
+  <div class="rowbtn" style="margin-top:0"><button class="btn ghost" data-act="pUndo">⌫</button><button class="btn ghost" data-act="pReset">↺</button><button class="btn ghost" data-act="pHint">💡</button><button class="btn ok" data-act="pCheck" style="flex:2;font-size:20px">✓</button></div>`;
+}
+function spellCheck(){ const x=LS.sp; if(!x||x.ok||!x.built.length) return; const got=x.built.map(id=>x.tiles[id].c);
+  x.marks=got.map((c,i)=>c===x.target[i]); x.tries++; x.ok=got.length===x.target.length&&x.marks.every(Boolean);
+  if(x.ok) speak(byKey(LS.steps[LS.i].k).t); render(); }
+function spellHint(){ const x=LS.sp; if(!x||x.ok) return; let n=0; while(n<x.built.length&&x.tiles[x.built[n]].c===x.target[n]) n++;
+  x.built=x.built.slice(0,n); x.marks=null; if(n<x.target.length) x.built.push(x.tiles.find(q=>!x.built.includes(q.id)&&q.c===x.target[n]).id); render(); }
+function prepStep(){ const s=LS.steps[LS.i]; LS.sp=s&&s.ty==="spell"?newSpell(s.k):null; LS.ans=null; LS.flip=false; LS.opts=s&&["mcDE","mcT","listen"].includes(s.ty)?wordOpts(s.k):null;
   if(s&&settings.auto&&["intro","mcDE","listen"].includes(s.ty)) setTimeout(()=>speak(byKey(s.k).t),150); }
 function nextStep(){ LS.i++; prepStep(); render(); window.scrollTo(0,0); }
 function optsHTML(attr,label){ const s=LS.steps[LS.i];
@@ -1351,7 +1527,7 @@ function renderLearn(app){
   let h=`<button class="back" data-go="${LS.back}">‹ Abbrechen</button><div class="qhead"><span>Neue Wörter</span><span>${Math.min(LS.i,n)}/${n}</span></div><div class="bar" style="margin-bottom:14px"><i style="width:${Math.round(LS.i/n*100)}%"></i></div>`;
   if(!s){ if(LS.daily){ dMark(LS.daily); LS.daily=null; }
     h+=`<div class="card done"><div class="big">🎉</div><h3>${LS.keys.length} Wörter geübt!</h3>
-    <div class="card wlist" style="text-align:left;margin:12px 0">${LS.keys.map(k=>{const p=byKey(k);return `<div class="wrow"><div class="w" lang="${l.code}">${p.inf?`<div class="inf">(${esc(p.inf)})</div>`:""}${esc(p.t)}</div><div class="g">${esc(p.de)}</div><span class="fchip f${fachOf(k)}">Fach ${fachOf(k)}</span></div>`}).join("")}</div>
+    <div class="card wlist" style="text-align:left;margin:12px 0">${LS.keys.map(k=>{const p=byKey(k);return `<div class="wrow"><div class="w" lang="${l.code}">${p.inf?`<div class="inf">(${esc(p.inf)})</div>`:""}${esc(p.t)}${romS(p)}</div><div class="g">${esc(p.de)}</div><span class="fchip f${fachOf(k)}">Fach ${fachOf(k)}</span></div>`}).join("")}</div>
     <div class="rowbtn">${LS.back==="daily"?`<button class="btn" data-act="dGo">Weiter ›</button>`:`<button class="btn ghost" data-go="${LS.back}">Fertig</button><button class="btn" data-act="wNew">Weitere lernen</button>`}</div></div>`;
     app.innerHTML=h; return;
   }
@@ -1360,6 +1536,7 @@ function renderLearn(app){
   else if(s.ty==="mcDE") h+=`<div class="card qcard"><div class="lbl">Was bedeutet das?</div>${tgtHTML(p.t,p.r,S.lang,p.inf)}${say}</div>`+optsHTML("lo",o=>esc(o.de));
   else if(s.ty==="mcT") h+=`<div class="card qcard"><div class="lbl">Wie heißt das auf ${esc(l.name)}?</div><div class="tgt" style="color:var(--ink)">${esc(p.de)}</div></div>`+optsHTML("lo",o=>tgtHTML(o.t,o.r,S.lang,o.inf));
   else if(s.ty==="listen") h+=`<div class="card qcard"><div class="lbl">Hör zu – welches Wort ist das?</div><button class="ib" style="margin:4px auto;width:64px;height:64px;font-size:28px" data-say="${p.key}">🔊</button></div>`+optsHTML("lo",o=>tgtHTML(o.t,o.r,S.lang,o.inf));
+  else if(s.ty==="spell") h+=spellHTML(p);
   else if(s.ty==="recall"){
     h+=`<div class="card fc"><div class="muted" style="font-size:13px;font-weight:700">Aus dem Kopf: Wie sagt man …</div><div class="de">${esc(p.de)}</div>${LS.flip?`<div style="margin-top:10px">${tgtHTML(p.t,p.r,S.lang,p.inf)}</div>${say}`:""}</div>`;
     h+=LS.flip?rate3HTML("lr",-1):`<div class="rowbtn"><button class="btn" data-act="lsFlip">Aufdecken</button></div>`;
@@ -1375,7 +1552,8 @@ function pickLearn(i){
   else { LS.steps.splice(Math.min(LS.i+4,LS.steps.length),0,{k:s.k,ty:s.ty}); render(); }
 }
 function rateLearn(r){
-  const s=LS.steps[LS.i]; setFach(s.k,[0,1,4][r]); LS.res[s.k]=r;
+  const s=LS.steps[LS.i]; LS.res[s.k]=r;
+  if(!(r===1&&srs[s.k]&&srs[s.k].b===0&&!isDue(s.k))) setFach(s.k,[0,1,4][r]); // heute schon nicht gewusst → bleibt bis morgen in Fach 0
   nextStep();
 }
 
@@ -1430,13 +1608,19 @@ function makeTiles(t,r){
 /* ============ Lernpfad, Freischalten, Sterne ============ */
 const UNLOCK_PCT=0.42;
 const vocabCache={};
+/* gebeugte Formen, die in den Sätzen stehen */
+const FORMS={pl:{kawa:["kawę"],woda:["wodę"],karta:["kartą"],Niemcy:["niemiec"],wakacje:["wakacjach"],kamper:["kamperem"],drzewo:["drzewami"],pyszny:["pyszne"],"piękny":["pięknie"]},
+ ja:{"水":["o-mizu"],"国":["o-kuni"],"仕事":["o-shigoto"],"元気":["o-genki"]}};
+/* alle Schreibweisen einer Vokabel so, wie toks() sie liefert (Japanisch in Umschrift) */
+function wAlts(lc,w){ const src=noSpace(lc)&&w[3]?w[3]:w[0];
+  return [...src.split(/\s*\/\s*/).map(a=>a.split(/\s+/).map(x=>norm(x.replace(/^[¡¿"«(]+|[.,!?;:…"»)]+$/g,""))).filter(Boolean).join(" ")),...(FORMS[lc]?.[w[0]]||[])].filter(Boolean); }
 const isLearned=k=>!!srs[k]&&srs[k].b>=1;
 function sceneVocab(id,lc=S.lang){
   const ck=lc+"|"+id; if(vocabCache[ck]) return vocabCache[ck];
   const list=WORDS[lc]; if(!list) return vocabCache[ck]=[];
-  const ps=phrases(id,lc).map(p=>" "+toks(p.t,p.r,lc).map(norm).join(" ")+" "), out=[];
+  const ps=phrases(id,lc).map(p=>" "+toks(p.t,p.r,lc).map(norm).join(" ")+" ").map(s=>s+s.replace(/'/g,"' ")), out=[]; // „l'acqua“ zählt auch für „acqua“
   list.forEach((w,i)=>{ if(w[0]==="llamo"||w[0]==="chiamo") return; // „ich rufe an“ – in den Sätzen steht nur „me llamo / mi chiamo“
-    const alts=w[0].split(/\s*\/\s*/).map(a=>a.split(/\s+/).map(x=>norm(x.replace(/^[¡¿]+|[.,!?]+$/g,""))).filter(Boolean).join(" ")).filter(Boolean);
+    const alts=wAlts(lc,w);
     const n=ps.filter(p=>alts.some(a=>p.includes(" "+a+" "))).length; if(n) out.push({k:lc+"|w|"+i,n}); });
   out.sort((a,b)=>b.n-a.n); // häufigste Wörter der Szene zuerst
   out.forEach((x,i)=>out[i]=x.k);
@@ -1455,8 +1639,10 @@ function sceneState(id,lc=S.lang){
   return {locked,have:Math.min(have,need),need,missing,stars,pk,pt:ps.length};
 }
 function nextGoal(lc=S.lang){ for(const id of L[lc].order){ const st=sceneState(id,lc); if(st.locked) return {id,st}; } return null; }
-function pathKeys(n){ const g=nextGoal(); let ks=g?g.st.missing.slice():[]; if(ks.length<n){ const inS=lng().order.flatMap(id=>sceneVocab(id)); // erst Wörter aus den Sätzen, dann der Rest
-    ks=[...new Set([...ks,...inS.filter(k=>!isLearned(k)),...wKeys().filter(k=>!srs[k])])]; } return ks.slice(0,n); }
+function pathKeys(n,fresh){ const g=nextGoal(); let ks=g?g.st.missing.slice():[]; if(fresh||ks.length<n){ const inS=lng().order.flatMap(id=>sceneVocab(id)); // erst Wörter aus den Sätzen, dann der Rest
+    ks=[...new Set([...ks,...inS.filter(k=>!isLearned(k)),...wKeys().filter(k=>!srs[k])])]; }
+  if(fresh) ks=ks.filter(k=>!srs[k]); // im Tagessoll nur wirklich neue Wörter
+  return ks.slice(0,n); }
 let toastT=null;
 function toast(msg){ const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3500); }
 function checkUnlocks(silent){
@@ -1495,13 +1681,13 @@ function homeHTML(){
 }
 function lockBanner(id){
   const st=sceneState(id); if(!st.locked) return "";
-  return `<div class="card lockban"><b>🔒 ${st.have}/${st.need} Wörter</b><div class="chips">${st.missing.slice(0,14).map(k=>`<span class="wchip" lang="${lng().code}">${esc(byKey(k).t)}</span>`).join("")}${st.missing.length>14?`<span class="wchip">+${st.missing.length-14}</span>`:""}</div><button class="btn small" data-act="scnLearn">▶ Diese Wörter lernen</button></div>`;
+  return `<div class="card lockban"><b>🔒 ${st.have}/${st.need} Wörter</b><div class="chips">${st.missing.slice(0,14).map(k=>`<span class="wchip" lang="${lng().code}">${esc(byKey(k).t)}${romS(byKey(k))}</span>`).join("")}${st.missing.length>14?`<span class="wchip">+${st.missing.length-14}</span>`:""}</div><button class="btn small" data-act="scnLearn">▶ Diese Wörter lernen</button></div>`;
 }
 
 /* ============ Spiele ============ */
 const GAMES=[{id:"memory",ic:"🃏",t:"Memory",need:10},{id:"scr",ic:"🔀",t:"Buchstabensalat",need:20},{id:"hang",ic:"🌳",t:"Baum-Raten",need:30},{id:"xw",ic:"✏️",t:"Kreuzworträtsel",need:40}];
-const KB={es:"abcdefghijklmnñopqrstuvwxyz",fr:"abcdefghijklmnopqrstuvwxyz",it:"abcdefghijklmnopqrstuvwxyz"};
-const baseCh=(c,lc)=>{ c=c.toLowerCase(); if(lc==="es"&&c==="ñ") return "ñ"; return c.normalize("NFD").replace(/[̀-ͯ]/g,""); };
+const KB={es:"abcdefghijklmnñopqrstuvwxyz",ja:"abcdefghijklmnopqrstuvwxyz",pl:"abcdefghijklmnopqrstuvwxyz",fr:"abcdefghijklmnopqrstuvwxyz",it:"abcdefghijklmnopqrstuvwxyz"};
+const baseCh=(c,lc)=>{ c=c.toLowerCase(); if(lc==="es"&&c==="ñ") return "ñ"; if(c==="ł") return "l"; if(c==="œ") return "o"; return c.normalize("NFD").replace(/[̀-ͯ]/g,""); };
 let G=null;
 function gamesHTML(){
   const l=lng();
@@ -1513,14 +1699,14 @@ function gamesHTML(){
 function startGame(id){
   const pool=shuffle(wKeys().filter(isLearned));
   if(id==="memory"){ const ks=pool.filter((k,i)=>!pool.slice(0,i).some(j=>sameMeaning(byKey(j).de,byKey(k).de))).slice(0,6); G={type:"memory",cards:shuffle(ks.flatMap(k=>[{k,side:"t"},{k,side:"de"}])).map((c,i)=>({...c,i,open:false,done:false})),sel:[],moves:0,pairs:0,n:ks.length,lock:false}; }
-  else if(id==="scr"){ const ks=pool.filter(k=>/^[\p{L}]{3,10}$/u.test(byKey(k).t)).slice(0,8); G={type:"scr",ks,i:0,right:0}; setupScr(); }
+  else if(id==="scr"){ const ks=pool.filter(k=>/^[\p{L}]{3,10}$/u.test(byKey(k).w)).slice(0,8); G={type:"scr",ks,i:0,right:0}; setupScr(); }
   else if(id==="xw"){ startCrossword(); }
-  else if(id==="hang"){ const ks=pool.filter(k=>{ const t=byKey(k).t; return t.replace(/[^\p{L}]/gu,"").length>=3; }); G={type:"hang",ks,i:0,won:0}; setupHang(); }
+  else if(id==="hang"){ const ks=pool.filter(k=>{ const t=byKey(k).w; return t.replace(/[^\p{L}]/gu,"").length>=3; }); G={type:"hang",ks,i:0,won:0}; setupHang(); }
   S.view="game"; render(); window.scrollTo(0,0);
 }
-function setupScr(){ const k=G.ks[G.i]; if(!k) return; const t=byKey(k).t; let letters; do{ letters=shuffle([...t]).map((c,id)=>({c,id})); }while(t.length>1&&letters.map(x=>x.c).join("")===t);
+function setupScr(){ const k=G.ks[G.i]; if(!k) return; const t=byKey(k).w; let letters; do{ letters=shuffle([...t]).map((c,id)=>({c,id})); }while(t.length>1&&letters.map(x=>x.c).join("")===t);
   Object.assign(G,{k,t,letters,built:[],marks:null,tries:0,ok:false}); }
-function setupHang(){ const k=G.ks[G.i%G.ks.length]; Object.assign(G,{k,t:byKey(k).t,guessed:[],wrong:0,max:7,over:false,win:false}); }
+function setupHang(){ const k=G.ks[G.i%G.ks.length]; Object.assign(G,{k,t:byKey(k).w,guessed:[],wrong:0,max:7,over:false,win:false}); }
 function treeSVG(left,max){ const pos=[[62,40],[92,28],[122,42],[50,66],[84,58],[116,66],[142,58]].slice(0,max);
   return `<svg viewBox="0 0 190 150" width="190" height="150" aria-hidden="true"><line x1="18" y1="138" x2="172" y2="138" stroke="#9aa5a8" stroke-width="3" stroke-linecap="round"/><rect x="86" y="82" width="16" height="56" rx="4" fill="#8a5a33"/><path d="M94 98 L66 76 M94 92 L124 72 M94 86 L94 52" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>`+
   pos.map(([x,y],i)=>i<left?`<ellipse cx="${x}" cy="${y}" rx="18" ry="14" fill="#4cb27a"/><ellipse cx="${x-4}" cy="${y-4}" rx="7" ry="5" fill="#6fcf95" opacity=".7"/>`:`<ellipse cx="${30+i*20}" cy="133" rx="9" ry="4" fill="#d9a441" transform="rotate(${i%2?12:-14} ${30+i*20} 133)"/>`).join("")+`</svg>`; }
@@ -1531,14 +1717,14 @@ function renderGame(app){
     h+=`<div class="qhead"><span>🃏 Memory</span><span>Züge: ${G.moves} · Paare: ${G.pairs}/${G.n}</span></div>`;
     if(G.pairs===G.n) h+=`<div class="card done"><div class="big">🎉</div><h3>${G.moves} Züge</h3><div class="rowbtn"><button class="btn" data-act="gAgain">Nochmal</button></div></div>`;
     else h+=`<div class="mem">`+G.cards.map(c=>{ const p=byKey(c.k), show=c.open||c.done;
-      return `<button class="mc${c.done?" done":c.open?" open":""}${c.side==="de"?" de":""}" data-mc="${c.i}" ${c.side==="t"?`lang="${l.code}"`:""}>${show?esc(c.side==="t"?p.t:p.de):"?"}</button>`; }).join("")+`</div>`;
+      return `<button class="mc${c.done?" done":c.open?" open":""}${c.side==="de"?" de":""}" data-mc="${c.i}" ${c.side==="t"?`lang="${l.code}"`:""}>${show?(c.side==="t"?`<span>${esc(p.t)}${romS(p)}</span>`:esc(p.de)):"?"}</button>`; }).join("")+`</div>`;
   } else if(G.type==="scr"){
     if(!G.ks.length||G.i>=G.ks.length){ h+=`<div class="card done"><div class="big">${G.ks.length&&G.right===G.ks.length?"🏆":"💪"}</div><h3>${G.right} von ${G.ks.length}</h3><div class="rowbtn"><button class="btn" data-act="gAgain">Nochmal</button></div></div>`; }
     else { const p=byKey(G.k), used=new Set(G.built);
       h+=`<div class="qhead"><span>🔀 Wort ${G.i+1}/${G.ks.length}</span><span>✓ ${G.right}</span></div>
       <div class="card prompt"><b>Bilde das Wort</b>„${esc(p.de)}“</div>
       <div class="field${G.ok?" ok":G.marks?" bad":""}" id="field">${G.built.length?G.built.map((id,i)=>`<button class="tile lt${G.marks?(G.marks[i]?" good":" wrong"):""}" data-sb="${id}" ${G.ok?"disabled":""}>${esc(G.letters[id].c)}</button>`).join(""):`<span class="ph">…</span>`}</div>`;
-      if(G.ok) h+=`<div class="fb good">✓ ${esc(G.t)}</div><div class="rowbtn"><button class="btn ghost" data-say="${G.k}">🔊</button><button class="btn" data-act="sNext" style="flex:2">Weiter ›</button></div>`;
+      if(G.ok) h+=`<div class="fb good">✓ ${tgtHTML(byKey(G.k).t,byKey(G.k).r)}</div><div class="rowbtn"><button class="btn ghost" data-say="${G.k}">🔊</button><button class="btn" data-act="sNext" style="flex:2">Weiter ›</button></div>`;
       else { if(G.tries>=2) h+=`<div class="sol"><div class="tgt">${esc(G.t)}</div></div>`;
         h+=`<div class="pool">${G.letters.filter(x=>!used.has(x.id)).map(x=>`<button class="tile lt" data-sl="${x.id}">${esc(x.c)}</button>`).join("")}</div>
         <div class="rowbtn" style="margin-top:0"><button class="btn ghost" data-act="sUndo">⌫</button><button class="btn ghost" data-act="sReset">↺</button><button class="btn ok" data-act="sCheck" style="flex:2;font-size:20px">✓</button></div>`; }
@@ -1565,18 +1751,18 @@ function memPick(i){
 }
 function scrCheck(){ if(!G.built.length) return; const got=G.built.map(id=>G.letters[id].c);
   G.marks=got.map((c,i)=>(G.t[i]||"").toLowerCase()===c.toLowerCase()); G.tries++;
-  G.ok=got.join("").toLowerCase()===G.t.toLowerCase(); if(G.ok){ speak(G.t); if(G.tries===1) G.right++; hit(G.k,G.tries===1); }
+  G.ok=got.join("").toLowerCase()===G.t.toLowerCase(); if(G.ok){ speak(byKey(G.k).t); if(G.tries===1) G.right++; hit(G.k,G.tries===1); }
   render(); }
 function hangGuess(c){
   if(G.over||G.guessed.includes(c)) return; G.guessed.push(c);
   if(![...G.t].some(x=>baseCh(x,S.lang)===c)) G.wrong++;
-  if(hangDone()){ G.over=true; G.win=true; G.won++; hit(G.k,true); speak(G.t); }
-  else if(G.wrong>=G.max){ G.over=true; hit(G.k,false); speak(G.t); }
+  if(hangDone()){ G.over=true; G.win=true; G.won++; hit(G.k,true); speak(byKey(G.k).t); }
+  else if(G.wrong>=G.max){ G.over=true; hit(G.k,false); speak(byKey(G.k).t); }
   render();
 }
 
 /* ============ Kreuzworträtsel (Buchstaben antippen) ============ */
-const EXTRA_LETTERS={es:"áéíóúñ",it:"àèéìòù",fr:"éèêàçôû",pl:"ąćęłńóśźż",da:"æøå"};
+const EXTRA_LETTERS={es:"áéíóúñ",it:"àèéìòù",fr:"éèêàçôû",pl:"ąćęłńóśźż",ja:"āūēōky",da:"æøå"};
 function buildCrossword(cands){
   const grid=new Map(), placed=[], at=(r,c)=>grid.get(r+","+c);
   const can=(t,r,c,dir)=>{ const dr=dir?1:0, dc=dir?0:1; let cross=0;
@@ -1602,7 +1788,7 @@ function buildCrossword(cands){
   return {words:placed,h:maxR-minR+1,w:maxC-minC+1};
 }
 function startCrossword(){
-  const pool=shuffle(wKeys().filter(isLearned).filter(k=>/^[\p{L}]{3,9}$/u.test(byKey(k).t))).map(k=>({k,t:byKey(k).t.toLowerCase()}));
+  const pool=shuffle(wKeys().filter(isLearned).filter(k=>/^[\p{L}]{3,9}$/u.test(byKey(k).w))).map(k=>({k,t:byKey(k).w.toLowerCase()}));
   let best=null; for(let a=0;a<12;a++){ const x=buildCrossword(shuffle(pool)); if(!best||x.words.length>best.words.length) best=x; if(best.words.length>=7) break; }
   G={type:"xw",...best,cells:{},sel:0,ent:null,marks:null,tries:{},right:0};
   best.words.forEach(w=>w.done=false);
@@ -1783,20 +1969,24 @@ fr:{ah:"ah",aide:"Hilfe",aimes:"du magst",aller:"gehen / fahren",allez:"geht ihr
 };
 /* Bedeutung im Satz – geht vor der Vokabel-Übersetzung (z. B. it. „sei“ = bist, nicht sechs) */
 const GLOSS_F={
-es:{"despacio":"langsam","las":"die","están":"sind","aguas":"Wasser","grises":"graue","duchas":"Duschen","qué":"was / wie","tal":"so","buenos":"gute","días":"Tage","buenas":"gute","tardes":"Nachmittage","noches":"Nächte / Abende","noche":"Nacht / Abend","menos":"weniger","gusto":"Vergnügen","llamo":"nenne (ich)","llamas":"nennst (du)","está":"ist","es":"ist","soy":"ich bin","estoy":"ich bin","eres":"bist (du)","dedicas":"widmest (du)","trabajo":"ich arbeite","informática":"IT","aprendiendo":"am Lernen","vives":"wohnst (du)","recomienda":"empfehlen (Sie)","tienen":"haben (Sie)","tiene":"haben (Sie)","tienes":"hast (du)","tomar":"trinken / nehmen","la":"die","el":"der","lo":"es","del":"vom / des","picante":"scharf","rico":"lecker","bien":"gut","todo":"alles / ganz","cuesta":"kostet","quiero":"ich möchte","mirando":"am Schauen","solo":"nur / allein","llevo":"nehme mit (ich)","bolsa":"Tüte","recto":"geradeaus","derecha":"rechten (Seite)","izquierda":"linken (Seite)","puede":"können (Sie) / kann","por":"für / pro","su":"Ihre","calor":"Hitze","frío":"Kälte","hace":"macht (es)","buen":"gutes","tiempo":"Wetter / Zeit","lloviendo":"am Regnen","llevas":"verbringst (du)","fin":"Ende","serio":"Ernst","viajar":"reisen","leer":"lesen","encanta":"begeistert","gusta":"gefällt","sitio":"Platz","cerca":"nah","hora":"Uhrzeit","que":"dass / als","reserva":"Reservierung","significa":"bedeutet","eso":"das","habla":"sprechen (Sie)","inglés":"Englisch","siento":"bedaure (ich)","sé":"weiß (ich)","se":"man / sich","nos":"uns","vemos":"sehen (wir)","luego":"später","quedamos":"treffen wir uns","whatsapp":"WhatsApp","vaya":"gehe (es)","viaje":"Reise","pena":"Leid / Schade","prefiero":"ich mag lieber","cuenta":"Rechnung","carta":"Speisekarte","tarjeta":"Karte","caña":"kleines Bier","duchas":"Duschen","electricidad":"Strom","encantado":"erfreut","encantada":"erfreut","naturaleza":"Natur","contraseña":"Passwort"},
-it:{"lentamente":"langsam","stai":"geht es dir","sta":"geht es Ihnen","così":"so","mi":"mir / mich","chiamo":"nenne (ich)","chiami":"nennst (du)","piacere":"Vergnügen","arrivederci":"auf Wiedersehen","mille":"tausend","vengo":"ich komme","dalla":"aus (der)","dal":"aus dem","sei":"bist (du)","che":"was / wie","fai":"machst (du)","gli":"den","sono":"ich bin","lavoro":"ich arbeite","nell'informatica":"in der IT","parlo":"ich spreche","d'italiano":"(von) Italienisch","l'italiano":"(das) Italienisch","sto":"ich bin (gerade)","imparando":"am Lernen","abiti":"wohnst (du)","abito":"ich wohne","un'acqua":"ein Wasser","naturale":"still","cosa":"was","consiglia":"empfehlen (Sie)","avete":"haben (Sie)","banco":"Tresen","il":"der","la":"die","le":"die","carta":"Karte","cos'è":"was ist","questo":"das (hier)","bene":"gut","è":"ist","piccante":"scharf","menù":"Speisekarte","ottimo":"bestens","costa":"kostet","quant'è":"wie viel ist es","mezzo":"halbes","guardando":"am Schauen","lo":"es","prendo":"ich nehme","nient'altro":"nichts anderes","busta":"Tüte","ecco":"hier bitte","lei":"Sie","c'è":"gibt es","vicino":"nah","arrivo":"ich komme an","dritto":"geradeaus","destra":"rechts","sinistra":"links","si":"man / sich","può":"kann / können (Sie)","caldo":"Hitze / heiß","freddo":"kalt","fa":"macht (es)","bel":"schönes","tempo":"Wetter / Zeit","piove":"es regnet","com'è":"wie ist","andato":"gelaufen","fine":"Ende","davvero":"wirklich","peccato":"schade","viaggiare":"reisen","leggere":"lesen","nel":"in (der)","mio":"meiner","ti":"dir / dich","prenotazione":"Reservierung","qual":"was / welches","ora":"Uhrzeit","bisogna":"muss man","significa":"bedeutet","parla":"sprechen (Sie)","inglese":"Englisch","me":"mir","dispiace":"tut leid","so":"weiß (ich)","non":"nicht","dopo":"später","ci":"uns","vediamo":"sehen (wir)","stato":"gewesen","hai":"hast (du)","whatsapp":"WhatsApp","stammi":"bleib (mir)","buon":"gute","certo":"klar","prego":"gern geschehen","viaggio":"ich reise","quanto":"wie viel","per":"für","posto":"Platz","corrente":"Strom","docce":"Duschen","doccia":"Dusche","cornetto":"Hörnchen","cucina":"Küche","da":"seit / zu"},
-fr:{"lentement":"langsam","habites":"wohnst","ça":"das / es","va":"geht","et":"und","toi":"du / dich","moi":"ich / mich","m'appelle":"nenne mich","enchanté":"erfreut","enchantée":"erfreut","bonsoir":"guten Abend","allez-vous":"geht es Ihnen","comme":"wie","ci":"dies","viens":"komme / kommst","d'allemagne":"aus Deutschland","travaille":"arbeite","parle":"spreche","bien":"gut","suis":"bin","d'où":"von wo","fais":"machst","en":"im / in","la":"die","le":"der / das","les":"den / die","un":"ein","une":"eine","pression":"vom Fass","d'eau":"Wasser","vous":"Sie","me":"mir / mich","conseillez":"empfehlen","avez":"haben","quelque":"irgendeine","chose":"Sache","à":"zu / nach","sur":"vor / auf","place":"Ort / Platz","peux":"kann","par":"mit / pro","carte":"Karte","crème":"Milchkaffee","épicé":"scharf","plat":"Gericht","coûte":"kostet","voudrais":"möchte","regarde":"schaue","prends":"nehme","tout":"alles / ganz","sac":"Tüte","est":"ist","vais":"gehe / fahre","droit":"geradeaus","droite":"rechts","gauche":"links","on":"man / wir","y":"dorthin","votre":"Ihre","il":"es / er","fait":"macht","froid":"kalt","pleut":"regnet","es":"bist","là":"da","as":"hast","passé":"verbracht","bon":"gut","dommage":"schade","c'était":"es war","vrai":"wahr","aimes":"magst","temps":"Zeit","mon":"meiner","voyager":"reisen","lire":"lesen","voyage":"reise / Reise","réservation":"Reservierung","a":"hat","quel":"was / welches","quelle":"welche","heure":"Uhrzeit","faut-il":"muss man","que":"was / dass","ne":"nicht (1)","pas":"nicht (2)","comprends":"verstehe","pouvez-vous":"können Sie","pouvez":"können","parlez":"sprechen","anglais":"Englisch","mal":"schlecht","l'écrire":"es schreiben","désolé":"tut mir leid","désolée":"tut mir leid","sais":"weiß","se":"uns","voit":"sehen","plaisir":"Vergnügen","whatsapp":"WhatsApp","bonne":"gute","continuation":"Fortsetzung","voilà":"bitte schön","préfère":"mag lieber","trop":"zu sehr","de":"von / aus","vie":"Leben","l'addition":"die Rechnung","l'électricité":"der Strom","plus":"mehr","du":"vom","douches":"Duschen","nature":"Natur","excusez-moi":"entschuldigen Sie","cuisine":"Küche","manger":"essen","ici":"hier","sûr":"sicher"}
+ja:{"o-genki":"munter / gesund","genki":"munter / gesund","desu":"ist / bin","ka":"(Frage)","ne":"nicht wahr","rumi":"Rumi","kara":"aus","kimashita":"bin gekommen","kīru":"Kiel","no":"(von)","chikaku":"Nähe","ni":"in","sunde":"wohnend","imasu":"bin (gerade)","ki":"Baum","o":"(Objekt)","shite":"machend","ai-tī":"IT","de":"mit / auf","kite":"gekommen","o-kuni":"Ihr Land","wa":"(Thema)","dochira":"wo","o-shigoto":"Ihre Arbeit","nan":"was","o-mizu":"Wasser","futari":"zu zweit","kudasai":"bitte (geben)","o-kaikei":"Rechnung","haraemasu":"kann zahlen","kādo":"Karte","mite":"schauend","iru":"bin","ii":"schönes","ga":"(Subjekt)","suki":"gern","iimasu":"sagt man","to":"(Zitat)","hanasemasu":"können sprechen","heta":"schlecht","mō":"noch","ichido":"einmal","shigoto":"Arbeit","shimasu":"mache","ichi":"eins","eki":"Bahnhof","kirei":"schön","kore":"das hier","hajimemashite":"freut mich"},
+pl:{"dzień":"Tag","dobry":"guter","cześć":"hallo","się":"dich / mich","masz":"hast (du)","dobrze":"gut","a":"und","do":"bis zum","widzenia":"Wiedersehen","miło":"angenehm","mi":"mir","imię":"Namen","z":"aus","niemiec":"Deutschland","niedaleko":"nicht weit (von)","kilonii":"Kiel","drzewami":"Bäumen","it":"IT","tu":"hier","na":"auf / zu","wakacjach":"Urlaub","jesteś":"bist (du)","czym":"womit","zajmujesz":"beschäftigst (du)","poproszę":"ich bitte um","kawę":"Kaffee","wodę":"Wasser","niegazowaną":"ohne Kohlensäure","stolik":"Tisch","dwóch":"zwei","osób":"Personen","pan":"der Herr","pani":"die Dame","poleca":"empfiehlt","jest":"ist","pyszne":"lecker","czy":"(Frage)","mogę":"kann ich","zapłacić":"bezahlen","kartą":"mit Karte","prawo":"rechts","lewo":"links","kosztuje":"kostet","rozglądam":"schaue um","ładna":"schönes","pada":"fällt","pięknie":"wunderschön","podróżować":"reisen","kamperem":"mit dem Wohnmobil","nie":"nicht","może":"kann","powtórzyć":"wiederholen","znaczy":"bedeutet","mówi":"spricht / sagt","po":"auf","polsku":"Polnisch","angielsku":"Englisch","słabo":"schwach","rumi":"Rumi","w":"in","razie":"Mal","jak":"wie","co":"was","tylko":"nur"},
+es:{"encuentro":"fühle (ich)","cuántas":"wie viele","veces":"Male","cabeza":"Kopf","necesito":"ich brauche","arranca":"springt an","mirarlo":"es ansehen","tarda":"dauert","llenar":"auffüllen","desde":"seit","médico":"Arzt","pinchada":"platte","despacio":"langsam","las":"die","están":"sind","aguas":"Wasser","grises":"graue","duchas":"Duschen","qué":"was / wie","tal":"so","buenos":"gute","días":"Tage","buenas":"gute","tardes":"Nachmittage","noches":"Nächte / Abende","noche":"Nacht / Abend","menos":"weniger","gusto":"Vergnügen","llamo":"nenne (ich)","llamas":"nennst (du)","está":"ist","es":"ist","soy":"ich bin","estoy":"ich bin","eres":"bist (du)","dedicas":"widmest (du)","trabajo":"ich arbeite","informática":"IT","aprendiendo":"am Lernen","vives":"wohnst (du)","recomienda":"empfehlen (Sie)","tienen":"haben (Sie)","tiene":"haben (Sie)","tienes":"hast (du)","tomar":"trinken / nehmen","la":"die","el":"der","lo":"es","del":"vom / des","picante":"scharf","rico":"lecker","bien":"gut","todo":"alles / ganz","cuesta":"kostet","quiero":"ich möchte","mirando":"am Schauen","solo":"nur / allein","llevo":"nehme mit (ich)","bolsa":"Tüte","recto":"geradeaus","derecha":"rechten (Seite)","izquierda":"linken (Seite)","puede":"können (Sie) / kann","por":"für / pro","su":"Ihre","calor":"Hitze","frío":"Kälte","hace":"macht (es)","buen":"gutes","tiempo":"Wetter / Zeit","lloviendo":"am Regnen","llevas":"verbringst (du)","fin":"Ende","serio":"Ernst","viajar":"reisen","leer":"lesen","encanta":"begeistert","gusta":"gefällt","sitio":"Platz","cerca":"nah","hora":"Uhrzeit","que":"dass / als","reserva":"Reservierung","significa":"bedeutet","eso":"das","habla":"sprechen (Sie)","inglés":"Englisch","siento":"bedaure (ich)","sé":"weiß (ich)","se":"man / sich","nos":"uns","vemos":"sehen (wir)","luego":"später","quedamos":"treffen wir uns","whatsapp":"WhatsApp","vaya":"gehe (es)","viaje":"Reise","pena":"Leid / Schade","prefiero":"ich mag lieber","cuenta":"Rechnung","carta":"Speisekarte","tarjeta":"Karte","caña":"kleines Bier","duchas":"Duschen","electricidad":"Strom","encantado":"erfreut","encantada":"erfreut","naturaleza":"Natur","contraseña":"Passwort"},
+it:{"sento":"fühle (ich)","male":"schlecht / weh","quante":"wie viele","volte":"Male","al":"am / zum","serve":"braucht man","distributore":"Tankstelle","pieno":"volle","parte":"springt an","gomma":"Reifen","un'officina":"eine Werkstatt","dare":"geben","un'occhiata":"einen Blick","caricare":"laden / auffüllen","l'acqua":"das Wasser","stamattina":"heute Morgen","mal":"Schmerz","lentamente":"langsam","stai":"geht es dir","sta":"geht es Ihnen","così":"so","mi":"mir / mich","chiamo":"nenne (ich)","chiami":"nennst (du)","piacere":"Vergnügen","arrivederci":"auf Wiedersehen","mille":"tausend","vengo":"ich komme","dalla":"aus (der)","dal":"aus dem","sei":"bist (du)","che":"was / wie","fai":"machst (du)","gli":"den","sono":"ich bin","lavoro":"ich arbeite","nell'informatica":"in der IT","parlo":"ich spreche","d'italiano":"(von) Italienisch","l'italiano":"(das) Italienisch","sto":"ich bin (gerade)","imparando":"am Lernen","abiti":"wohnst (du)","abito":"ich wohne","un'acqua":"ein Wasser","naturale":"still","cosa":"was","consiglia":"empfehlen (Sie)","avete":"haben (Sie)","banco":"Tresen","il":"der","la":"die","le":"die","carta":"Karte","cos'è":"was ist","questo":"das (hier)","bene":"gut","è":"ist","piccante":"scharf","menù":"Speisekarte","ottimo":"bestens","costa":"kostet","quant'è":"wie viel ist es","mezzo":"halbes","guardando":"am Schauen","lo":"es","prendo":"ich nehme","nient'altro":"nichts anderes","busta":"Tüte","ecco":"hier bitte","lei":"Sie","c'è":"gibt es","vicino":"nah","arrivo":"ich komme an","dritto":"geradeaus","destra":"rechts","sinistra":"links","si":"man / sich","può":"kann / können (Sie)","caldo":"Hitze / heiß","freddo":"kalt","fa":"macht (es)","bel":"schönes","tempo":"Wetter / Zeit","piove":"es regnet","com'è":"wie ist","andato":"gelaufen","fine":"Ende","davvero":"wirklich","peccato":"schade","viaggiare":"reisen","leggere":"lesen","nel":"in (der)","mio":"meiner","ti":"dir / dich","prenotazione":"Reservierung","qual":"was / welches","ora":"Uhrzeit","bisogna":"muss man","significa":"bedeutet","parla":"sprechen (Sie)","inglese":"Englisch","me":"mir","dispiace":"tut leid","so":"weiß (ich)","non":"nicht","dopo":"später","ci":"uns","vediamo":"sehen (wir)","stato":"gewesen","hai":"hast (du)","whatsapp":"WhatsApp","stammi":"bleib (mir)","buon":"gute","certo":"klar","prego":"gern geschehen","viaggio":"ich reise","quanto":"wie viel","per":"für","posto":"Platz","corrente":"Strom","docce":"Duschen","doccia":"Dusche","cornetto":"Hörnchen","cucina":"Küche","da":"seit / zu"},
+fr:{"besoin":"Bedarf","d'un":"an einem","sens":"fühle","fois":"Male","jour":"Tag","faut":"braucht","plein":"volle","démarre":"springt an","crevé":"platter","prend":"nimmt / dauert","prendre":"nehmen","l'eau":"Wasser","ce":"diesem","matin":"Morgen","n'ai":"habe nicht (1)","station-service":"Tankstelle","regarder":"anschauen","allergique":"allergisch","fièvre":"Fieber","garage":"Werkstatt","pneu":"Reifen","médecin":"Arzt","lentement":"langsam","habites":"wohnst","ça":"das / es","va":"geht","et":"und","toi":"du / dich","moi":"ich / mich","m'appelle":"nenne mich","enchanté":"erfreut","enchantée":"erfreut","bonsoir":"guten Abend","allez-vous":"geht es Ihnen","comme":"wie","ci":"dies","viens":"komme / kommst","d'allemagne":"aus Deutschland","travaille":"arbeite","parle":"spreche","bien":"gut","suis":"bin","d'où":"von wo","fais":"machst","en":"im / in","la":"die","le":"der / das","les":"den / die","un":"ein","une":"eine","pression":"vom Fass","d'eau":"Wasser","vous":"Sie","me":"mir / mich","conseillez":"empfehlen","avez":"haben","quelque":"irgendeine","chose":"Sache","à":"zu / nach","sur":"vor / auf","place":"Ort / Platz","peux":"kann","par":"mit / pro","carte":"Karte","crème":"Milchkaffee","épicé":"scharf","plat":"Gericht","coûte":"kostet","voudrais":"möchte","regarde":"schaue","prends":"nehme","tout":"alles / ganz","sac":"Tüte","est":"ist","vais":"gehe / fahre","droit":"geradeaus","droite":"rechts","gauche":"links","on":"man / wir","y":"dorthin","votre":"Ihre","il":"es / er","fait":"macht","froid":"kalt","pleut":"regnet","es":"bist","là":"da","as":"hast","passé":"verbracht","bon":"gut","dommage":"schade","c'était":"es war","vrai":"wahr","aimes":"magst","temps":"Zeit","mon":"meiner","voyager":"reisen","lire":"lesen","voyage":"reise / Reise","réservation":"Reservierung","a":"hat","quel":"was / welches","quelle":"welche","heure":"Uhrzeit","faut-il":"muss man","que":"was / dass","ne":"nicht (1)","pas":"nicht (2)","comprends":"verstehe","pouvez-vous":"können Sie","pouvez":"können","parlez":"sprechen","anglais":"Englisch","mal":"schlecht","l'écrire":"es schreiben","désolé":"tut mir leid","désolée":"tut mir leid","sais":"weiß","se":"uns","voit":"sehen","plaisir":"Vergnügen","whatsapp":"WhatsApp","bonne":"gute","continuation":"Fortsetzung","voilà":"bitte schön","préfère":"mag lieber","trop":"zu sehr","de":"von / aus","vie":"Leben","l'addition":"die Rechnung","l'électricité":"der Strom","plus":"mehr","du":"vom","douches":"Duschen","nature":"Natur","excusez-moi":"entschuldigen Sie","cuisine":"Küche","manger":"essen","ici":"hier","sûr":"sicher"}
 };
 /* Wortgruppen im Zusammenhang: „a;b“ = Übersetzung je Wort, ohne „;“ = eine gemeinsame */
 const GLOSS_C={
-es:{"a qué hora":"um;welcher;Uhrzeit","cerca de":"nah;bei","en español":"auf;Spanisch","a la derecha":"nach;(der);rechts","a la izquierda":"nach;(der);links","buenas noches":"gute;Nacht / Abend","dos noches":"zwei;Nächte","por noche":"pro;Nacht","no entiendo":"nicht;ich verstehe","no soy":"nicht;ich bin","no hablo":"nicht;ich spreche","no lo sé":"nicht;es;weiß (ich)","a mí no":"(zu);mir;nicht","a mí también":"(zu);mir;auch","no mucho":"nicht;viel","hay que":"muss man","a mí":"(zu) mir","para mí":"für;mich","un poco":"ein;bisschen","en serio":"im;Ernst","de vacaciones":"im;Urlaub","en autocaravana":"mit dem;Wohnmobil","cuál es":"was;ist","por favor":"bitte","un kilo":"ein;Kilo","te vaya":"dir;gehe (es)","hace calor":"macht (es);Hitze","hace mucho":"macht (es);viel","para tomar":"zum;Trinken / Essen","para llevar":"zum;Mitnehmen","algo para comer":"etwas;zum;Essen","me llamo":"mich;nenne (ich)","te llamas":"dich;nennst (du)","te dedicas":"dich;widmest (du)","me lo llevo":"mir;es;nehme mit (ich)","me gusta":"mir;gefällt","te gusta":"dir;gefällt","me encanta":"mich;begeistert","me recomienda":"mir;empfehlen (Sie)","me lo puede":"mir;es;können (Sie)","qué calor":"was für;Hitze","qué bonito":"wie;schön","qué bien":"wie;gut","qué pena":"wie;schade","qué tal":"wie;so","qué es":"was;ist","qué me":"was;mir","qué te":"was;dir","qué significa":"was;bedeutet","qué hora":"welcher;Uhrzeit","a qué te":"zu;was;dich","se puede":"man;kann","se dice":"man;sagt","a la playa":"zum;(der);Strand","mi tiempo libre":"meiner;Zeit;freien","una bolsa":"eine;Tüte","el fin":"das;Ende","el baño":"die;Toilette","el fútbol":"der;Fußball","la semana":"die;Woche","no sé":"nicht;weiß (ich)","un café solo":"ein;Kaffee;allein (schwarz)","tiempo llevas":"Zeit;verbringst (du)"},
-it:{"a che ora":"um;welcher;Uhrzeit","da quanto tempo":"seit;wie viel;Zeit","in italiano":"auf;Italienisch","non molto":"nicht;viel","per favore":"bitte","a presto":"bis;bald","a dopo":"bis;später","a domani":"bis;morgen","dove sono":"wo;sind","che lavoro":"welche;Arbeit","che bello":"wie;schön","che peccato":"wie;schade","che caldo":"was für;Hitze","che ora":"welcher;Uhrzeit","che cos'è":"was;(was) ist","vicino a":"nah;bei","un po'":"ein;bisschen","in vacanza":"im;Urlaub","in camper":"mit dem;Wohnmobil","alla spina":"vom;Fass","alla spiaggia":"zum;Strand","cosa mi consiglia":"was;mir;empfehlen (Sie)","cosa ti piace":"was;dir;gefällt","qualcosa da mangiare":"etwas;zu(m);essen","da portare via":"zum;Tragen;weg","al banco":"am;Tresen","il conto":"die;Rechnung","il menù":"die;Speisekarte","il bagno":"die;Toilette","il pane":"das;Brot","il calcio":"der;Fußball","il pesce":"der;Fisch","il fine":"das;Ende","il fine settimana":"das;Ende;Woche","con la carta":"mit;der;Karte","per me":"für;mich","del giorno":"des;Tages","ecco a lei":"bitte;an;Sie","a piedi":"zu;Fuß","a kiel":"bei;Kiel","per l'aiuto":"für;die Hilfe","quanto tempo":"wie viel;Zeit","da quanto":"seit;wie viel","da una":"seit;einer","tempo libero":"Zeit;freie","a me no":"(zu);mir;nicht","a me":"(zu);mir","a notte":"pro;Nacht","ho una":"ich habe;eine","le acque":"die;Wasser","ti chiami":"dich;nennst (du)","mi chiamo":"mich;nenne (ich)","mi piace":"mir;gefällt","ti piace":"dir;gefällt","mi dispiace":"mir;tut leid","si dice":"man;sagt","si può":"man;kann","me lo può":"mir;es;können (Sie)","può ripetere":"können (Sie);wiederholen","buon viaggio":"gute;Reise","un piacere":"ein;Vergnügen","non sono":"nicht;ich bin","la natura":"die;Natur","per due":"für;zwei","a sinistra":"nach;links","a destra":"nach;rechts","sto solo":"ich bin;nur"},
-fr:{"est-ce que":"(Frage)","le mot de passe":"das Passwort","s'il vous plaît":"bitte","au revoir":"auf Wiedersehen","qu'est-ce que c'est":"was ist das","qu'est-ce que ça veut dire":"was bedeutet das","qu'est-ce que":"was","il y a":"es gibt","mot de passe":"Passwort","bien sûr":"natürlich","comme ça":"wie;das","et toi":"und;dir / du","tu viens":"du;kommst","je viens":"ich;komme","la vie":"dem;Leben","dans la":"in;dem","dans l'informatique":"in;der IT","le français":"(das);Französisch","en vacances":"im;Urlaub","en français":"auf;Französisch","en camping-car":"mit dem;Wohnmobil","à manger":"zu;essen","à emporter":"zum;Mitnehmen","à la plage":"zu;dem;Strand","sur place":"vor;Ort","pour moi":"für;mich","le plat du jour":"das;Gericht;des;Tages","du jour":"des;Tages","du pain":"(etwas);Brot","du nord":"aus dem;Norden","du wifi":"vom;WLAN","de la place":"(etwas);(den);Platz","de l'électricité":"(etwas);Strom","de temps":"(an);Zeit","de tomates":"(von);Tomaten","combien de":"wie viel;(an)","de rien":"für;nichts","aller à pied":"gehen;zu;Fuß","par nuit":"pro;Nacht","par carte":"mit;Karte","le prends":"es;nehme","je voyage":"ich;reise","bon voyage":"gute;Reise","un bon":"ein;gutes","très bon":"sehr;gut","temps libre":"Zeit;freien","le foot":"der;Fußball","le poisson":"der;Fisch","la gare":"der;Bahnhof","moi non":"ich;nicht","pas trop":"nicht;zu sehr","fait beau":"macht;schön","fait chaud":"macht;warm","fait très chaud":"macht;sehr;warm","à plus tard":"bis;mehr;spät","à demain":"bis;morgen","à bientôt":"bis;bald","à droite":"nach;rechts","à gauche":"nach;links","on se voit":"wir;uns;sehen","était très":"war;sehr","près de":"nah;bei","je parle mal":"ich;spreche;schlecht","un peu":"ein;bisschen","les toilettes":"die;Toiletten","les douches":"die;Duschen","les eaux":"die;Wasser","avec les":"mit;den","vous plaît":"Ihnen;gefällt","les arbres":"den;Bäumen","je sais":"ich;weiß","à quelle heure":"um;welche;Uhrzeit","c'est trop":"das ist;zu"}
+ja:{"ohayō gozaimasu":"guten Morgen","onegai shimasu":"bitte","yoroshiku onegai shimasu":"auf gute Bekanntschaft","mata ne":"bis dann","doitsu kara":"Deutschland;aus","sunde imasu":"wohnend;bin","no shigoto mo":"(von);Arbeit;auch","ryokō de":"Reise;auf","nihongo de":"Japanisch;auf","kādo de":"Karte;mit","ni sunde":"in;wohnend","kore ni shimasu":"das hier;für;entscheide ich","mō ichido":"noch;einmal","ga suki":"(Subjekt);mag ich","nan to iimasu":"was;(Zitat);sagt man","kite imasu":"gekommen;bin","shite imasu":"machend;bin","mite iru":"schauend;bin","genki desu":"munter;bin (ich)","rumi desu":"Rumi;bin (ich)"},
+pl:{"dzień dobry":"guten Tag","do widzenia":"auf Wiedersehen","na razie":"bis dann","mam na imię":"ich habe;als;Vornamen","miło mi":"angenehm;mir","jak się masz":"wie;dich;hast (du)","pracuję z":"ich arbeite;mit","jestem z":"ich bin;aus","na wakacjach":"im;Urlaub","po polsku":"auf;Polnisch","po angielsku":"auf;Englisch","czym się zajmujesz":"womit;dich;beschäftigst (du)","w prawo":"nach;rechts","w lewo":"nach;links","czy to daleko":"(Frage);das;weit","jak się mówi":"wie;man;sagt","czy może":"(Frage);kann","mówi pan":"spricht;der Herr","się rozglądam":"mich;schaue um","dzisiaj pogoda":"heute;Wetter"},
+es:{"de diésel":"(an);Diesel","me duele":"mir;tut weh","la cabeza":"der;Kopf","me encuentro":"mich;fühle (ich)","al día":"am;Tag","para el dolor":"gegen;den;Schmerz","esta mañana":"diesem;Morgen","un médico":"einen;Arzt","un taller":"eine;Werkstatt","una rueda pinchada":"einen;Reifen;platten","cuánto tiempo":"wie viel;Zeit","una receta":"ein;Rezept","una farmacia":"eine;Apotheke","no me encuentro":"nicht;mich;fühle (ich)","no arranca":"nicht;springt an","no tengo":"nicht;ich habe","a qué hora":"um;welcher;Uhrzeit","cerca de":"nah;bei","en español":"auf;Spanisch","a la derecha":"nach;(der);rechts","a la izquierda":"nach;(der);links","buenas noches":"gute;Nacht / Abend","dos noches":"zwei;Nächte","por noche":"pro;Nacht","no entiendo":"nicht;ich verstehe","no soy":"nicht;ich bin","no hablo":"nicht;ich spreche","no lo sé":"nicht;es;weiß (ich)","a mí no":"(zu);mir;nicht","a mí también":"(zu);mir;auch","no mucho":"nicht;viel","hay que":"muss man","a mí":"(zu) mir","para mí":"für;mich","un poco":"ein;bisschen","en serio":"im;Ernst","de vacaciones":"im;Urlaub","en autocaravana":"mit dem;Wohnmobil","cuál es":"was;ist","por favor":"bitte","un kilo":"ein;Kilo","te vaya":"dir;gehe (es)","hace calor":"macht (es);Hitze","hace mucho":"macht (es);viel","para tomar":"zum;Trinken / Essen","para llevar":"zum;Mitnehmen","algo para comer":"etwas;zum;Essen","me llamo":"mich;nenne (ich)","te llamas":"dich;nennst (du)","te dedicas":"dich;widmest (du)","me lo llevo":"mir;es;nehme mit (ich)","me gusta":"mir;gefällt","te gusta":"dir;gefällt","me encanta":"mich;begeistert","me recomienda":"mir;empfehlen (Sie)","me lo puede":"mir;es;können (Sie)","qué calor":"was für;Hitze","qué bonito":"wie;schön","qué bien":"wie;gut","qué pena":"wie;schade","qué tal":"wie;so","qué es":"was;ist","qué me":"was;mir","qué te":"was;dir","qué significa":"was;bedeutet","qué hora":"welcher;Uhrzeit","a qué te":"zu;was;dich","se puede":"man;kann","se dice":"man;sagt","a la playa":"zum;(der);Strand","mi tiempo libre":"meiner;Zeit;freien","una bolsa":"eine;Tüte","el fin":"das;Ende","el baño":"die;Toilette","el fútbol":"der;Fußball","la semana":"die;Woche","no sé":"nicht;weiß (ich)","un café solo":"ein;Kaffee;allein (schwarz)","tiempo llevas":"Zeit;verbringst (du)"},
+it:{"ho una gomma a terra":"ich habe;einen;Reifen;am;Boden","ho bisogno di":"ich habe;Bedarf;an","un medico":"einem;Arzt","mi sento":"mich;fühle (ich)","mal di testa":"Schmerz;von;Kopf","mi fa male":"mir;macht (es);weh","per il dolore":"für;den;Schmerz","al giorno":"am;Tag","una ricetta":"ein;Rezept","il distributore":"die;Tankstelle","più vicino":"mehr;nah","il pieno":"das;Volle","di gasolio":"(an);Diesel","il mio camper":"(das);mein;Wohnmobil","una gomma a terra":"einen;Reifen;am;Boden","ci vuole":"dafür;braucht es","da stamattina":"seit;heute Morgen","una farmacia":"eine;Apotheke","la febbre":"(das);Fieber","a che ora":"um;welcher;Uhrzeit","da quanto tempo":"seit;wie viel;Zeit","in italiano":"auf;Italienisch","non molto":"nicht;viel","per favore":"bitte","a presto":"bis;bald","a dopo":"bis;später","a domani":"bis;morgen","dove sono":"wo;sind","che lavoro":"welche;Arbeit","che bello":"wie;schön","che peccato":"wie;schade","che caldo":"was für;Hitze","che ora":"welcher;Uhrzeit","che cos'è":"was;(was) ist","vicino a":"nah;bei","un po'":"ein;bisschen","in vacanza":"im;Urlaub","in camper":"mit dem;Wohnmobil","alla spina":"vom;Fass","alla spiaggia":"zum;Strand","cosa mi consiglia":"was;mir;empfehlen (Sie)","cosa ti piace":"was;dir;gefällt","qualcosa da mangiare":"etwas;zu(m);essen","da portare via":"zum;Tragen;weg","al banco":"am;Tresen","il conto":"die;Rechnung","il menù":"die;Speisekarte","il bagno":"die;Toilette","il pane":"das;Brot","il calcio":"der;Fußball","il pesce":"der;Fisch","il fine":"das;Ende","il fine settimana":"das;Ende;Woche","con la carta":"mit;der;Karte","per me":"für;mich","del giorno":"des;Tages","ecco a lei":"bitte;an;Sie","a piedi":"zu;Fuß","a kiel":"bei;Kiel","per l'aiuto":"für;die Hilfe","quanto tempo":"wie viel;Zeit","da quanto":"seit;wie viel","da una":"seit;einer","tempo libero":"Zeit;freie","a me no":"(zu);mir;nicht","a me":"(zu);mir","a notte":"pro;Nacht","ho una":"ich habe;eine","le acque":"die;Wasser","ti chiami":"dich;nennst (du)","mi chiamo":"mich;nenne (ich)","mi piace":"mir;gefällt","ti piace":"dir;gefällt","mi dispiace":"mir;tut leid","si dice":"man;sagt","si può":"man;kann","me lo può":"mir;es;können (Sie)","può ripetere":"können (Sie);wiederholen","buon viaggio":"gute;Reise","un piacere":"ein;Vergnügen","non sono":"nicht;ich bin","la natura":"die;Natur","per due":"für;zwei","a sinistra":"nach;links","a destra":"nach;rechts","sto solo":"ich bin;nur"},
+fr:{"à la tête":"an;dem;Kopf","j'ai mal":"ich habe;Schmerz","de la fièvre":"(etwas);(das);Fieber","de fièvre":"(an);Fieber","contre la douleur":"gegen;den;Schmerz","combien de fois":"wie viele;(an);Male","par jour":"pro;Tag","il faut":"es;braucht","une ordonnance":"ein;Rezept","le plein":"das;Volle","un garage":"eine;Werkstatt","un pneu crevé":"einen;Reifen;platten","de l'eau":"(etwas);Wasser","ce matin":"diesem;Morgen","mon camping-car":"mein;Wohnmobil","ça prend":"das;dauert","me sens":"mich;fühle","la station-service":"die;Tankstelle","de gazole":"(an);Diesel","une pharmacie":"eine;Apotheke","n'ai pas":"habe nicht (1);nicht (2)","est-ce que":"(Frage)","le mot de passe":"das Passwort","s'il vous plaît":"bitte","au revoir":"auf Wiedersehen","qu'est-ce que c'est":"was ist das","qu'est-ce que ça veut dire":"was bedeutet das","qu'est-ce que":"was","il y a":"es gibt","mot de passe":"Passwort","bien sûr":"natürlich","comme ça":"wie;das","et toi":"und;dir / du","tu viens":"du;kommst","je viens":"ich;komme","la vie":"dem;Leben","dans la":"in;dem","dans l'informatique":"in;der IT","le français":"(das);Französisch","en vacances":"im;Urlaub","en français":"auf;Französisch","en camping-car":"mit dem;Wohnmobil","à manger":"zu;essen","à emporter":"zum;Mitnehmen","à la plage":"zu;dem;Strand","sur place":"vor;Ort","pour moi":"für;mich","le plat du jour":"das;Gericht;des;Tages","du jour":"des;Tages","du pain":"(etwas);Brot","du nord":"aus dem;Norden","du wifi":"vom;WLAN","de la place":"(etwas);(den);Platz","de l'électricité":"(etwas);Strom","de temps":"(an);Zeit","de tomates":"(von);Tomaten","combien de":"wie viel;(an)","de rien":"für;nichts","aller à pied":"gehen;zu;Fuß","par nuit":"pro;Nacht","par carte":"mit;Karte","le prends":"es;nehme","je voyage":"ich;reise","bon voyage":"gute;Reise","un bon":"ein;gutes","très bon":"sehr;gut","temps libre":"Zeit;freien","le foot":"der;Fußball","le poisson":"der;Fisch","la gare":"der;Bahnhof","moi non":"ich;nicht","pas trop":"nicht;zu sehr","fait beau":"macht;schön","fait chaud":"macht;warm","fait très chaud":"macht;sehr;warm","à plus tard":"bis;mehr;spät","à demain":"bis;morgen","à bientôt":"bis;bald","à droite":"nach;rechts","à gauche":"nach;links","on se voit":"wir;uns;sehen","était très":"war;sehr","près de":"nah;bei","je parle mal":"ich;spreche;schlecht","un peu":"ein;bisschen","les toilettes":"die;Toiletten","les douches":"die;Duschen","les eaux":"die;Wasser","avec les":"mit;den","vous plaît":"Ihnen;gefällt","les arbres":"den;Bäumen","je sais":"ich;weiß","à quelle heure":"um;welche;Uhrzeit","c'est trop":"das ist;zu"}
 };
 // Wort-für-Wort-Übersetzung: erst Einzelwort, sonst feste Wendung bis 3 Wörter
 const glossCache={};
 function glossMap(lc){ if(glossCache[lc]) return glossCache[lc]; const m=new Map(Object.entries(GLOSS_F[lc]||{}));
-  (WORDS[lc]||[]).forEach(w=>w[0].split(/\s*\/\s*/).forEach(a=>{ const k=a.split(/\s+/).map(x=>norm(x.replace(/^[¡¿"«(]+|[.,!?;:…"»)]+$/g,""))).filter(Boolean).join(" "); if(k&&!m.has(k)) m.set(k,w[1]); }));
+  (WORDS[lc]||[]).forEach(w=>wAlts(lc,w).forEach(k=>{ if(!m.has(k)) m.set(k,w[1]); }));
   // kurze Sätze (bis 3 Wörter) als feste Wendungen, z. B. „buenos días“
   L[lc].order.forEach(id=>(L[lc].s[id].ph||[]).forEach(p=>{ const k=toks(p[0],p[2],lc).map(norm).join(" "); if(k&&k.split(" ").length<=3&&!m.has(k)) m.set(k,p[1].replace(/[.!?]+$/,"")); }));
   Object.entries(GLOSS_X[lc]||{}).forEach(([k,v])=>{ if(!m.has(k)) m.set(k,v); });
@@ -1807,7 +1997,7 @@ function glossGroups(words,lc=S.lang){ const m=glossMap(lc), ctx=GLOSS_C[lc]||{}
     if(g){ const p=g.split(";"); if(p.length===1) out.push({from:i,n:c,de:g}); else p.forEach((de,j)=>out.push({from:i+j,n:1,de})); i+=c; continue; }
     let n=Math.min(3,words.length-i), de="";
     // Wendung nur, wenn ein Wort darin allein nicht übersetzbar ist (z. B. „por favor“)
-    for(;n>1;n--){ const sp=words.slice(i,i+n).map(norm); de=m.get(sp.join(" ")); if(de&&sp.some(w=>!m.has(w))) break; de=""; }
+    for(;n>1;n--){ const sp=words.slice(i,i+n).map(norm); de=m.get(sp.join(" ")); if(de&&sp.some(w=>!m.has(w))&&!(n===3&&m.has(sp[0])&&m.has(sp[1]+" "+sp[2]))) break; de=""; }
     if(n<=1){ n=1; de=m.get(norm(words[i]))||""; }
     if(!n){ n=1; de=""; } out.push({from:i,n,de}); i+=n; }
   return out; }
@@ -1844,7 +2034,7 @@ function bCheck(){
 // 💡 verrät ein Wort → dieses Wort im Karteikasten mindestens ein Fach runter (einmal pro Satz)
 const widxCache={};
 function wordIdxMap(lc){ if(widxCache[lc]) return widxCache[lc]; const m=new Map();
-  (WORDS[lc]||[]).forEach((w,i)=>w[0].split(/\s*\/\s*/).forEach(a=>{ const k=a.split(/\s+/).map(x=>norm(x.replace(/^[¡¿"«(]+|[.,!?;:…"»)]+$/g,""))).filter(Boolean).join(" "); if(k&&!m.has(k)) m.set(k,i); }));
+  (WORDS[lc]||[]).forEach((w,i)=>wAlts(lc,w).forEach(k=>{ if(!m.has(k)) m.set(k,i); }));
   return widxCache[lc]=m; }
 function hintDemote(k){
   const lc=S.lang; if(!WORDS[lc]) return; const words=toks(B.t,B.r), m=wordIdxMap(lc);
@@ -1853,7 +2043,7 @@ function hintDemote(k){
   if(i===undefined) return;
   const key=lc+"|w|"+i; B.hinted=B.hinted||{}; if(B.hinted[key]) return; B.hinted[key]=1;
   const c=srs[key]||{b:0,d:Date.now()}, nb=Math.max(0,c.b-1);
-  srs[key]={b:nb,d:Math.min(c.d,Date.now()+(nb?IV[1]:0))}; saveSrs(); // spätestens morgen wieder dran
+  srs[key]={b:nb,d:Math.min(c.d,Date.now()+IV[1])}; saveSrs(); // spätestens morgen wieder dran
   toast("💡 "+WORDS[lc][i][0]+" → Fach "+nb);
 }
 function bHint(){
@@ -1865,7 +2055,7 @@ function bHint(){
 
 /* --- Üben: Sätze der Szene, sortiert nach schon gelernten Wörtern --- */
 let P=null;
-function learnedSet(lc=S.lang){ const s=new Set(); (WORDS[lc]||[]).forEach((w,i)=>{ if(srs[lc+"|w|"+i]) w[0].split(/\s*\/\s*|\s+/).forEach(x=>{ x=norm(x.replace(/^[¡¿]+|[.,!?]+$/g,"")); if(x) s.add(x); }); }); return s; }
+function learnedSet(lc=S.lang){ const s=new Set(); (WORDS[lc]||[]).forEach((w,i)=>{ if(srs[lc+"|w|"+i]) wAlts(lc,w).forEach(a=>a.split(" ").forEach(x=>s.add(x))); }); return s; }
 function startPractice(){
   const ls=learnedSet();
   const list=phrases(S.scn).map((p,idx)=>{ const tk=toks(p.t,p.r), kn=tk.filter(w=>ls.has(norm(w))).length; return {p,kn,tot:tk.length,idx}; });
@@ -2131,7 +2321,7 @@ function dNext(){
   const n=dsz()[step.id];
   if(step.id==="rev"){ const ks=dueKeys().slice(0,Math.max(0,n-(s.rn||0))); if(!ks.length){ dMark("rev"); return dNext(); } startCards(ks,"🎯 Wiederholen","daily"); RV.daily="rev"; return; }
   if(step.id==="neu"){
-    if(WORDS[S.lang]){ const ks=(s.nk||pathKeys(n)).filter(k=>byKey(k)); if(!ks.length){ dMark("neu"); return dNext(); } s.nk=ks; store.set("daily",daily); startLearn(ks,"daily"); LS.daily="neu"; return; }
+    if(WORDS[S.lang]){ const ks=(s.nk||pathKeys(n,true)).filter(k=>byKey(k)); if(!ks.length){ dMark("neu"); return dNext(); } s.nk=ks; store.set("daily",daily); startLearn(ks,"daily"); LS.daily="neu"; return; }
     const ks=s.nk||allPhrases().map(p=>p.key).filter(k=>!srs[k]).slice(0,n); if(!ks.length){ dMark("neu"); return dNext(); }
     s.nk=ks; store.set("daily",daily); ks.forEach(addDeck); startCards(ks,"🎯 Neue Sätze","daily"); RV.daily="neu"; return; }
   const ps=dPhrases(n,step.id==="hear"?s.sk:[]); if(!ps.length){ dMark(step.id); return dNext(); }
@@ -2212,6 +2402,8 @@ document.addEventListener("click",e=>{
   if(d.hk!==undefined){ hangGuess(d.hk); return; }
   if(d.gopt!==undefined){ pickGram(+d.gopt); return; }
   if(d.lo!==undefined){ pickLearn(+d.lo); return; }
+  if(d.pl!==undefined){ LS.sp.built.push(+d.pl); LS.sp.marks=null; render(); return; }
+  if(d.pb!==undefined){ if(!LS.sp.ok){ LS.sp.built=LS.sp.built.filter(x=>x!==+d.pb); LS.sp.marks=null; render(); } return; }
   if(d.dh!==undefined){ dPickHear(+d.dh); return; }
   if(d.lr!==undefined){ rateLearn(+d.lr); return; }
   if(d.fach!==undefined){ if(S.view!=="fach") S.fachBack=S.view; S.fach=+d.fach; S.view="fach"; render(); window.scrollTo(0,0); return; }
@@ -2243,6 +2435,10 @@ document.addEventListener("click",e=>{
     case "xUndo": xwUndo(); break;
     case "xReset": xwReset(); break;
     case "xCheck": xwCheck(); break;
+    case "pUndo": LS.sp.built.pop(); LS.sp.marks=null; render(); break;
+    case "pReset": LS.sp.built=[]; LS.sp.marks=null; render(); break;
+    case "pHint": spellHint(); break;
+    case "pCheck": spellCheck(); break;
     case "sUndo": G.built.pop(); G.marks=null; render(); break;
     case "sReset": G.built=[]; G.marks=null; render(); break;
     case "sCheck": scrCheck(); break;
@@ -2293,6 +2489,8 @@ document.addEventListener("change",e=>{
   settings[k]=e.target.checked; store.set("settings",settings);
 });
 
+// Polnisch/Japanisch waren früher ohne Schloss: Themen, in denen schon geübt wurde, bleiben offen
+["pl","ja"].forEach(lc=>{ if(!unl[lc]){ unl[lc]=L[lc].order.filter(id=>phrases(id,lc).some(p=>srs[p.key])); store.set("unl",unl); } });
 try{ for(const lc of Object.keys(WORDS)){ const keep=S.lang; S.lang=lc; checkUnlocks(true); S.lang=keep; } }catch(e){}
 render();
 </script>
